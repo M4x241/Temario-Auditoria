@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de examen · Auditoría de Sistemas</title>
+<meta name="description" content="Preguntas y respuestas de exámenes anteriores de Auditoría de Sistemas de Información, para practicar y repasar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1a17'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23f4f1ea' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="examen.css">
+<script>try{var t=localStorage.getItem('audsis:theme');document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#zona">Saltar a las preguntas</a>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Auditoría de Sistemas<small>Guía de estudio · SIS316</small></span></a>
+  <span class="spacer"></span>
+  <a class="icon-btn nav-link" href="index.html">Temas</a>
+  <button class="icon-btn" id="themeBtn" type="button">Tema</button>
+</header>
+
+<main class="ex">
+  <header class="ex-head">
+    <h1>Banco de examen</h1>
+    <p>Las preguntas de exámenes anteriores que trae «final todo.pdf», sin repetidos y agrupadas por tema.</p>
+    <div class="ex-prog" aria-live="polite"><div class="ex-bar"><span id="barOk"></span><span id="barBad"></span></div><p id="progTxt"></p></div>
+  </header>
+
+  <div class="ex-ctl">
+    <div class="seg" role="group" aria-label="Modo">
+      <button type="button" data-mode="practicar" aria-pressed="true">Practicar</button>
+      <button type="button" data-mode="repasar" aria-pressed="false">Repasar con respuestas</button>
+    </div>
+    <div class="ex-filters">
+      <label>Qué preguntas<select id="fSet"></select></label>
+      <label>Tema<select id="fTopic"></select></label>
+      <label class="only-p">Cantidad<select id="fN"><option value="10">10</option><option value="20" selected>20</option><option value="0">Todas</option></select></label>
+      <label class="only-r">Buscar<input id="fQ" type="search" placeholder="Nolan, RPO, STRIDE…" autocomplete="off"></label>
+    </div>
+  </div>
+
+  <section id="zona" tabindex="-1" aria-label="Preguntas"></section>
+
+  <details class="ex-about">
+    <summary>Qué tan confiables son las respuestas</summary>
+    <p>El PDF junta copias hechas por varios estudiantes y a veces se contradicen. Por eso cada pregunta lleva una etiqueta:</p>
+    <ul>
+      <li><span class="st v">Calificada</span> Hay una captura o revisión del aula virtual que confirma la respuesta.</li>
+      <li><span class="st c">Según copias</span> Es la respuesta de las copias, sin revisión del aula virtual. Si alguna difiere, se indica.</li>
+      <li><span class="st d">Dudosa</span> Las copias se contradicen o falta información. Confírmala con el docente.</li>
+    </ul>
+    <p>Las explicaciones no están en el PDF: son un apoyo para entender la respuesta. Cuando el PDF solo traía la respuesta correcta, se completaron las opciones incorrectas.</p>
+    <p><a href="../final%20todo.pdf" target="_blank" rel="noopener">Abrir el PDF original</a></p>
+  </details>
+</main>
+<script src="banco.js"></script>
+<script src="examen.js"></script>
+</body>
+</html>

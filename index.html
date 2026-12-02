@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="examen.css">
 <script>try{var t=localStorage.getItem('audsis:theme');document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body>
@@ -23,6 +24,7 @@
   </button>
   <a class="brand" href="#top"><span class="brand-mark">A</span><span>Auditoría de Sistemas<small>Guía de estudio · SIS316</small></span></a>
   <span class="spacer"></span>
+  <a class="icon-btn nav-link" href="examen.html">Banco de examen</a>
   <button class="icon-btn" id="fontBtn" type="button" aria-label="Cambiar tamaño de letra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 9 6l5 12M5.8 14h6.4M15 18l3-7 3 7M15.9 16h4.2"/></svg><span class="hide-sm">Tamaño</span></button>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
 </header>
@@ -32,12 +34,14 @@
   <h1>Todo el temario, <em>listo para leer</em></h1>
   <p class="lead">El contenido de las diez presentaciones del curso, ordenado en ocho temas: desde qué es un sistema de información hasta cómo se audita la continuidad del negocio. Con diagramas, tablas y preguntas de repaso al final de cada tema.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="#m1">Empezar por el tema 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-primary" href="examen.html">Practicar preguntas de examen</a>
+    <a class="btn btn-ghost" href="#m1">Empezar por el tema 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn btn-ghost" id="continueBtn" href="#m1" hidden><span>Seguir leyendo</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="hero-stats">
     <div><strong>8</strong>temas</div>
     <div><strong>10</strong>presentaciones</div>
+    <div><strong>137</strong>preguntas de examen</div>
     <div><strong id="totalMin">—</strong>minutos de lectura</div>
   </div>
   <nav class="module-grid" aria-label="Temas">
@@ -61,6 +65,7 @@
       <span class="kbd">/</span>
       <ul class="results" id="results" hidden></ul>
     </div>
+    <a class="side-exam" href="examen.html">Banco de examen<small>137 preguntas con respuesta</small></a>
     <div class="overall">
       <svg class="ring" id="ring" viewBox="0 0 38 38" aria-hidden="true"><circle class="bg" cx="19" cy="19" r="15"/><circle class="fg" cx="19" cy="19" r="15"/></svg>
       <div><strong id="doneCount">0 de 8 temas</strong>marcados como estudiados</div>
