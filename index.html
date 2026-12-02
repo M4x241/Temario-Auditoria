@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría de Sistemas de Información · Guía de estudio</title>
+<meta name="description" content="Guía de estudio de Auditoría de Sistemas de Información: control de TI, COBIT, proceso de auditoría, pruebas, herramientas y auditorías específicas.">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1a17'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23f4f1ea' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('audsis:theme');document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir índice" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+  <a class="brand" href="#top"><span class="brand-mark">A</span><span>Auditoría de Sistemas<small>Guía de estudio · SIS316</small></span></a>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="fontBtn" type="button" aria-label="Cambiar tamaño de letra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 9 6l5 12M5.8 14h6.4M15 18l3-7 3 7M15.9 16h4.2"/></svg><span class="hide-sm">Tamaño</span></button>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
+</header>
+
+<div class="hero enter" id="top">
+  <div class="eyebrow">Auditoría de Sistemas de Información · Material de clase</div>
+  <h1>Todo el temario, <em>listo para leer</em></h1>
+  <p class="lead">El contenido de las diez presentaciones del curso, ordenado en ocho temas: desde qué es un sistema de información hasta cómo se audita la continuidad del negocio. Con diagramas, tablas y preguntas de repaso al final de cada tema.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#m1">Empezar por el tema 1 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-ghost" id="continueBtn" href="#m1" hidden><span>Seguir leyendo</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="hero-stats">
+    <div><strong>8</strong>temas</div>
+    <div><strong>10</strong>presentaciones</div>
+    <div><strong id="totalMin">—</strong>minutos de lectura</div>
+  </div>
+  <nav class="module-grid" aria-label="Temas">
+    <a class="mcard" href="#m1"><span class="num">01</span><span class="t">Introducción a la auditoría de SI</span><span class="d">Sistemas de información, tipos de auditoría, ética ISACA, amenazas y riesgo</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+    <a class="mcard" href="#m2"><span class="num">02</span><span class="t">Auditoría y control de TI</span><span class="d">COSO, tipos de control, elementos del control, objetivos de control</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+    <a class="mcard" href="#m3"><span class="num">03</span><span class="t">Gobierno de TI: COBIT y Val IT</span><span class="d">COBIT 4.1, Val IT, Risk IT, BMIS y los dominios VG, PM, IM</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+    <a class="mcard" href="#m4"><span class="num">04</span><span class="t">Gerencia de sistemas</span><span class="d">Posición del Dpto. de TI, outsourcing, stakeholders, modelo de Nolan</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+    <a class="mcard" href="#m5"><span class="num">05</span><span class="t">El proceso de auditoría</span><span class="d">Planeación, riesgos, evidencia, CAATs e informe de auditoría</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+    <a class="mcard" href="#m6"><span class="num">06</span><span class="t">Pruebas de auditoría y herramientas</span><span class="d">Estándar 1205, guía 2205, árboles de ataque, GAS y herramientas</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+    <a class="mcard" href="#m7"><span class="num">07</span><span class="t">Auditorías específicas</span><span class="d">Operaciones, controles de aplicación, seguridad física, BCP y DRP</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+    <a class="mcard" href="#m8"><span class="num">08</span><span class="t">COBIT y los controles de aplicación</span><span class="d">AC1 a AC6, tipos y atributos de control, aseguramiento en 6 etapas</span><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></a>
+  </nav>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Índice">
+    <div class="search">
+      <label for="q">Buscar en el temario</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar: RTO, COSO, evidencia…" autocomplete="off">
+      <span class="kbd">/</span>
+      <ul class="results" id="results" hidden></ul>
+    </div>
+    <div class="overall">
+      <svg class="ring" id="ring" viewBox="0 0 38 38" aria-hidden="true"><circle class="bg" cx="19" cy="19" r="15"/><circle class="fg" cx="19" cy="19" r="15"/></svg>
+      <div><strong id="doneCount">0 de 8 temas</strong>marcados como estudiados</div>
+    </div>
+    <ul class="toc" id="toc"></ul>
+    <p class="side-foot">Tu avance y el tema donde te quedaste se guardan en este navegador.</p>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="contenido">
+
+<!-- ===================================================== 01 -->
+<section class="module" id="m1" data-short="Introducción a la auditoría de SI">
+  <header class="mhead">
+    <div class="num">TEMA 01</div>
+    <h2>Introducción a la auditoría de sistemas de información</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../Conf1_Intro_Audit_SIS.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Conf1_Intro_Audit_SIS.pdf</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">El tema tiene dos partes: primero qué es un sistema de información y por qué es valioso; después, por qué hay que auditarlo, qué significa auditar y quién regula la profesión. Cierra con un anexo sobre amenazas, vulnerabilidades y riesgo.</p>
+
+  <div class="part">Parte I · Sistemas de información</div>
+
+  <h3>Qué es un sistema de información</h3>
+  <div class="def"><span class="lbl">Definición</span><p>Un sistema de información es un <strong>conjunto de elementos</strong> que, combinando procesos manuales y automatizados bien organizados, <strong>convierten los datos en información válida y relevante</strong> que responde a requerimientos específicos.</p></div>
+  <p>Generalmente (aunque no obligatoriamente) se basan en procesos automatizados mediante recursos informáticos.</p>
+
+  <h4>Un modelo de la información</h4>
+  <p>La información se construye por capas. Cada capa agrega algo a la anterior:</p>
+  <div class="pyramid" role="img" aria-label="Pirámide: variables observadas, dato elemental, mensaje, información">
+    <div class="lv"><b>Información</b><small>Relevancia · propósito</small></div>
+    <div class="lv"><b>Mensaje</b><small>Semántica · contexto</small></div>
+    <div class="lv"><b>Dato elemental</b><small>Sintaxis · organización</small></div>
+    <div class="lv"><b>Variables observadas</b><small>Lo que se mide del mundo real</small></div>
+  </div>
+
+  <h4>Objetivos de un sistema de información</h4>
+  <p>Un SI es un <strong>proyecto de cambio del área usuaria</strong> para alcanzar nuevos objetivos, pero no es el cambio en sí. Sus objetivos específicos son:</p>
+  <ul>
+    <li>Apuntalar cambios, es decir, adecuarse a la situación futura.</li>
+    <li>Mejorar el rendimiento en tareas rutinarias, haciendo más productivos a los usuarios.</li>
+    <li>Liberar al personal para tareas más creativas.</li>
+    <li>Mejorar la toma de decisiones.</li>
+    <li>Obtener información de manera precisa y oportuna.</li>
+    <li>Proteger la información, porque es un <strong>activo</strong> de la organización.</li>
+    <li>Hacer posibles tareas humanamente imposibles.</li>
+  </ul>
+  <div class="quote"><p>“Los proyectos de sistemas tienen éxito cuando la organización logra con ellos algo que no puede lograr sin ellos.”</p><cite>Boria</cite></div>
+
+  <h4>Según la jerarquía organizacional</h4>
+  <div class="pyramid three" role="img" aria-label="Pirámide: planeamiento estratégico, control gerencial, soporte operativo">
+    <div class="lv"><b>Planeamiento estratégico</b><small>Alta dirección</small></div>
+    <div class="lv"><b>Control gerencial</b><small>Mandos medios</small></div>
+    <div class="lv"><b>Soporte operativo</b><small>Operación diaria</small></div>
+  </div>
+
+  <h3>Componentes típicos de un SI</h3>
+  <div class="cards three">
+    <div class="card"><h5>Hardware</h5><p>Servidores, estaciones, equipos de red.</p></div>
+    <div class="card"><h5>Software</h5><p>Aplicaciones y sistemas operativos.</p></div>
+    <div class="card"><h5>Redes y comunicación</h5><p>LAN, enlaces, Internet, acceso remoto.</p></div>
+    <div class="card"><h5>Gestores de bases de datos</h5><p>Donde vive la información.</p></div>
+    <div class="card"><h5>Personas</h5><p>Usuarios, técnicos y gerentes.</p></div>
+    <div class="card"><h5>Infraestructura</h5><p>Instalaciones, energía, ambiente.</p></div>
+  </div>
+  <div class="key"><span class="lbl">En el centro: la información</span><p>Todos los componentes existen para proteger tres valores de la información: <strong>confidencialidad, integridad y disponibilidad</strong>.</p></div>
+  <p>Una <strong>red empresarial típica</strong> incluye servidores web, un sistema operativo de red, clientes (usuarios), servidor de base de datos, servidor de aplicaciones, usuarios móviles, conexión a Internet con un router externo, servidor de acceso remoto y sucursales conectadas.</p>
+
+  <h3>Algunas puntualizaciones</h3>
+  <ul>
+    <li>Un SI es un proyecto <strong>caro</strong>: implica recursos técnicos, insumos, salarios y servicios.</li>
+    <li>El hardware se abarata con el tiempo, el software no; por eso el costo total sigue siendo alto.</li>
+    <li>Aun así, un SI debe verse como una <strong>inversión</strong> y no solo como un gasto; si no, nunca se invertirá en sistemas.</li>
+    <li>Los directivos son <strong>administradores del cambio</strong>: el sistema cambia el entorno y debe revisarse constantemente para adecuarse a nuevos cambios tecnológicos.</li>
+  </ul>
+
+  <div class="part">Parte II · Auditoría de sistemas</div>
+
+  <h3>Por qué hace falta auditar los sistemas</h3>
+  <ul>
+    <li>El SI es caro y la inversión no se cuida apropiadamente.</li>
+    <li>El sistema no llega a la utilidad esperada: no provee información útil.</li>
+    <li>Poco control sobre el uso de los sistemas en operación: poca productividad.</li>
+    <li>Seguridad de la información deficiente: no hay confianza.</li>
+    <li>No hay control en los procesos de TI de la Unidad de Sistemas; por ejemplo, no hay alineamiento estratégico de sus planes.</li>
+    <li>Faltan controles automatizados en el desarrollo de sistemas: no hay confianza en el procesamiento ni en la exactitud de los datos.</li>
+    <li>No se consideran los riesgos en todo el ciclo de vida del servicio de TI, y por tanto no hay control.</li>
+  </ul>
+  <div class="flow">
+    <div class="f">Inversión en TI <br>vs. riesgos tecnológicos</div>
+    <div class="f">Inversión en TI <br>vs. generación de valor</div>
+    <div class="f soft">Riesgos tecnológicos <br>vs. control de TI</div>
+  </div>
+
+  <h3>Qué es auditar</h3>
+  <div class="def"><span class="lbl">Auditoría interna · IIA</span><p>“Es una actividad <strong>independiente y objetiva</strong> de aseguramiento y consulta, concebida para <strong>agregar valor</strong> y mejorar las operaciones de una organización. Ayuda a una organización a cumplir sus objetivos aportando un enfoque sistemático y disciplinado para evaluar y mejorar la eficacia de los procesos de <strong>gestión de riesgos, control y gobierno</strong>.”</p></div>
+  <p><strong>Auditoría = control = evaluación.</strong> Tres definiciones que se complementan:</p>
+  <ul>
+    <li>Auditoría es un <strong>examen crítico</strong> para evaluar la eficacia y eficiencia de una sección u organismo, señalando cursos alternativos de acción para corregir errores o mejorar la forma de actuación.</li>
+    <li>Auditoría de sistemas es un <strong>examen metódico del sistema informático</strong>, realizado en forma puntual y por <strong>personas ajenas a las funciones auditadas</strong>, para mejorar la seguridad, eficacia y rentabilidad del sistema.</li>
+    <li>Es un examen crítico y metódico del sistema informático, hecho por personas ajenas a las funciones a auditar, para señalar cursos de acción que logren un uso <strong>más eficiente y seguro</strong> de la información.</li>
+  </ul>
+  <div class="key"><span class="lbl">Idea clave</span><p>Auditar es controlar y revisar una <strong>situación pasada</strong>: observar lo que pasó en una entidad y <strong>contrastarlo con normas predefinidas</strong>.</p></div>
+
+  <h4>No es fácil ser auditor de sistemas</h4>
+  <p>La auditoría exige un <strong>juicio profesional sólido y maduro</strong> para decidir qué procedimientos seguir y valorar los resultados. Según los conocimientos necesarios se forman equipos auditores, por ejemplo: auditor líder experto en COBIT, experto en pentesting, en ISO 27001, en ITIL, en seguridad en el código y en auditoría de bases de datos.</p>
+
+  <h3>Tipos de auditoría</h3>
+  <div class="cards two">
+    <div class="card"><span class="tag">Según el campo de actuación</span><h5>Contable financiera</h5><p>Revisa los estados contables, su protección, exactitud y oportunidad.</p></div>
+    <div class="card"><span class="tag">Según el campo de actuación</span><h5>Operacional</h5><p>Revisa los procesos de la organización y la eficiencia y eficacia del trabajo de la gente.</p></div>
+    <div class="card"><span class="tag">Según la dependencia del auditor</span><h5>Interna</h5><p>Control interno. Es <strong>continua</strong>. El auditor es externo al área auditada, pero pertenece a la organización.</p></div>
+    <div class="card"><span class="tag">Según la dependencia del auditor</span><h5>Externa</h5><p>Control externo. Es <strong>periódica</strong>. El auditor es externo a la organización.</p></div>
+  </div>
+  <p>La auditoría de sistemas <strong>toma los principios</strong> de la auditoría contable y de la operacional y les suma <strong>herramientas informáticas</strong>.</p>
+
+  <h4>Qué evalúa la auditoría de sistemas</h4>
+  <div class="cards">
+    <div class="card"><h5>Gerenciamiento y organización</h5></div>
+    <div class="card"><h5>Seguridad</h5></div>
+    <div class="card"><h5>Aplicaciones de negocio</h5></div>
+    <div class="card"><h5>Tecnologías de información relacionadas</h5></div>
+  </div>
+
+  <h3>Entidades que regulan la profesión</h3>
+  <div class="cards two">
+    <div class="card"><h5>IIA</h5><p>The Institute of Internal Auditors · <a href="https://www.theiia.org/" target="_blank" rel="noopener">theiia.org</a></p></div>
+    <div class="card"><h5>ISACA</h5><p>Information Systems Audit and Control Association · <a href="https://www.isaca.org/" target="_blank" rel="noopener">isaca.org</a></p></div>
+  </div>
+
+  <h3>Código de ética profesional de ISACA</h3>
+  <ol>
+    <li>Apoyar el establecimiento y cumplimiento de procedimientos, estándares y controles en los sistemas de información.</li>
+    <li>Cumplir los estándares de auditoría de SI adoptados por ISACA.</li>
+    <li>Servir a empleadores, accionistas, clientes y público en forma <strong>diligente, leal y honesta</strong>, sin participar en actividades impropias o ilegales.</li>
+    <li>Mantener la <strong>confidencialidad</strong> de la información obtenida: no usarla en beneficio propio ni entregarla a terceros.</li>
+    <li>Trabajar de forma <strong>objetiva e independiente</strong>, rechazando actividades que amenacen o parezcan amenazar esa independencia.</li>
+    <li>Mantener la <strong>competencia</strong> mediante desarrollo profesional.</li>
+    <li>Obtener suficiente material y documentación para <strong>respaldar</strong> recomendaciones y conclusiones.</li>
+    <li>Informar los resultados a las partes que correspondan.</li>
+    <li>Apoyar la educación de clientes, gerentes y público sobre auditoría de SI.</li>
+    <li>Mantener altos estándares de conducta, en lo profesional y en lo personal.</li>
+  </ol>
+
+  <div class="part">Anexo · Valores de seguridad y modelo de amenazas</div>
+
+  <h3>Amenazas, vulnerabilidades y riesgo</h3>
+  <div class="threat" role="img" aria-label="Las vulnerabilidades conducen a amenazas, que llevan a riesgos">
+    <div class="n warn"><b>Vulnerabilidad</b><small>Debilidad en la seguridad de un sistema</small></div>
+    <div class="n red"><b>Amenaza</b><small>Explota (exploit) la vulnerabilidad para dañar al sistema</small></div>
+    <div class="n acc"><b>Riesgo</b><small>Probabilidad de que la amenaza explote la vulnerabilidad y cause pérdida o daño en los activos</small></div>
+  </div>
+  <p>Las vulnerabilidades conducen a las amenazas, que a su vez llevan a los riesgos. En el <strong>modelado de amenazas</strong>:</p>
+  <ul>
+    <li>La <strong>gerencia valora los activos</strong> y <strong>establece contramedidas</strong> para reducir el riesgo.</li>
+    <li>Las <strong>amenazas aprovechan las vulnerabilidades</strong> para dañar los activos.</li>
+    <li>Las vulnerabilidades <strong>incrementan el riesgo</strong> y <strong>pueden ser mitigadas</strong> por las contramedidas.</li>
+  </ul>
+
+  <h4>Valores de seguridad y sus contravalores</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Valor de seguridad</th><th>Contravalor (lo que lo ataca)</th></tr></thead>
+    <tbody>
+      <tr><td>Autenticidad</td><td>Falsedad, suplantación, robo de identidad</td></tr>
+      <tr><td>Integridad</td><td>Modificación, alteración</td></tr>
+      <tr><td>No repudio</td><td>Rechazo, negación, sin responsabilidad</td></tr>
+      <tr><td>Confidencialidad</td><td>Revelación, descubrimiento</td></tr>
+      <tr><td>Disponibilidad</td><td>Interrupción, corte, destrucción</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="review">
+    <h3>Repaso del tema 1</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Qué es un sistema de información?</summary><div><p>Un conjunto de elementos que, combinando procesos manuales y automatizados bien organizados, convierten datos en información válida y relevante para requerimientos específicos.</p></div></details>
+    <details><summary>¿Cuáles son las capas del modelo de la información?</summary><div><p>Variables observadas → dato elemental (sintaxis) → mensaje (semántica) → información (relevancia / propósito).</p></div></details>
+    <details><summary>¿Qué diferencia hay entre auditoría interna y externa?</summary><div><p>La interna es control interno y es continua; la externa es control externo y es periódica, hecha por alguien ajeno a la organización.</p></div></details>
+    <details><summary>¿Qué cuatro aspectos evalúa la auditoría de sistemas?</summary><div><p>Gerenciamiento y organización, seguridad, aplicaciones de negocio y tecnologías de información relacionadas.</p></div></details>
+    <details><summary>Define vulnerabilidad, amenaza y riesgo.</summary><div><p>Vulnerabilidad: debilidad de seguridad. Amenaza: lo que explota esa debilidad para dañar. Riesgo: la probabilidad de que una amenaza explote una vulnerabilidad y cause pérdida o daño en los activos.</p></div></details>
+    <details><summary>¿Qué contravalor ataca a la disponibilidad? ¿Y al no repudio?</summary><div><p>Disponibilidad: interrupción, corte, destrucción. No repudio: rechazo, negación, falta de responsabilidad.</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== 02 -->
+<section class="module" id="m2" data-short="Auditoría y control de TI">
+  <header class="mhead">
+    <div class="num">TEMA 02</div>
+    <h2>Auditoría y control de TI</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../Conf2_Auditoria%20y%20Control%20Interno%20de%20TI_SIS.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Conf2_Auditoria y Control Interno de TI_SIS.pdf</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">Qué es el control, cómo lo define COSO, qué tipos de control existen y por qué la auditoría misma es un tipo de control. Termina con un ejemplo completo sobre inyección SQL y con la razón por la que hace falta un gobierno de TI.</p>
+
+  <h3>Concepto de control</h3>
+  <div class="def"><span class="lbl">CECYT</span><p>El control es “el proceso de ejercitar una <strong>influencia directiva o restrictiva</strong>”.</p></div>
+  <div class="cards two">
+    <div class="card"><h5>Influencia directiva</h5><p>Dirige las actividades hacia los objetivos buscados. <em>Ej.: planificar una actividad, una etapa, un proyecto.</em></p></div>
+    <div class="card"><h5>Influencia restrictiva</h5><p>Evita que las actividades produzcan resultados no deseados. <em>Ej.: horarios de ingreso con sanción si no se cumplen.</em></p></div>
+  </div>
+  <p>El control es también una <strong>función administrativa básica</strong>: permite verificar que las actividades tiendan a alcanzar los objetivos. Cuando no es así, se <strong>corrigen o redirigen</strong> las actividades; y si el contexto del negocio cambia, se <strong>cambian los objetivos</strong>.</p>
+
+  <h3>Control y riesgos</h3>
+  <div class="def"><span class="lbl">Riesgo</span><p>Un evento no deseado que tiene cierta <strong>probabilidad de ocurrir</strong> y cuyo <strong>impacto</strong> puede impedir que la organización alcance sus objetivos.</p></div>
+  <div class="def"><span class="lbl">Control según COSO</span><p>“Las <strong>políticas, procedimientos, prácticas y estructuras organizacionales</strong> diseñadas para garantizar razonablemente que los objetivos del negocio serán alcanzados y que los eventos no deseables serán <strong>prevenidos, o detectados y corregidos</strong>.”</p></div>
+
+  <h3>COSO: marco para el control interno</h3>
+  <p>El Informe COSO contiene las directivas principales para implantar, gestionar y controlar un sistema de control interno. Tiene cinco componentes:</p>
+  <ol class="steps">
+    <li><strong>Ambiente de control</strong><span>Define los parámetros para gestionar el control interno: visión, ética, valores, estructura organizacional.</span></li>
+    <li><strong>Evaluación del riesgo</strong><span>Identificar, analizar y priorizar los riesgos. Es un proceso dinámico.</span></li>
+    <li><strong>Actividades de control</strong><span>Políticas y procedimientos que trazan las acciones para gestionar los riesgos y lograr los objetivos.</span></li>
+    <li><strong>Información y comunicación</strong><span>Convergencia y disponibilidad de la información; “hablar un mismo idioma” para gestionar mejor los riesgos.</span></li>
+    <li><strong>Actividades de supervisión</strong><span>Evaluar si el control es apropiado y comunicarlo al nivel necesario.</span></li>
+  </ol>
+
+  <h3>Tipos de control</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Criterio</th><th>Tipos</th></tr></thead>
+    <tbody>
+      <tr><td>Según su objetivo</td><td>Correctivos · No correctivos</td></tr>
+      <tr><td>Según su marco temporal</td><td>Prealimentados (actúan antes, sobre las entradas) · Retroalimentados (actúan después, sobre los resultados)</td></tr>
+      <tr><td>Según su pertenencia al sistema operante</td><td>De secuencia abierta (independientes, externos al sistema) · De secuencia cerrada (forman parte del propio sistema)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Enfoque ISO 27001: según el momento de la amenaza</h4>
+  <div class="tl">
+    <div class="c p"><span class="when">Antes</span><b>Preventivo</b><p>Evita que ocurra la amenaza o el riesgo.</p></div>
+    <div class="ev">Ocurre la amenaza</div>
+    <div class="c d"><span class="when">Durante</span><b>Detectivo</b><p>Alerta y reporta el momento en que ocurre el evento no deseado.</p></div>
+    <div class="ev">Ocurre la amenaza</div>
+    <div class="c r"><span class="when">Después</span><b>Correctivo</b><p>Minimiza el impacto una vez ocurrida la amenaza.</p></div>
+  </div>
+
+  <h4>Aplicando los tipos de control a una amenaza</h4>
+  <p>Amenaza: <strong>tampering de la base de datos</strong> (modificación no autorizada mediante inyección SQL).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tipo de control</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Preventivo</td><td>Consultas parametrizadas</td></tr>
+      <tr><td>Detectivo</td><td>Monitoreo de transacciones en MySQL Server, revisión de logs de la BD</td></tr>
+      <tr><td>Correctivo</td><td>Recuperación a través de backups</td></tr>
+      <tr><td>Prealimentado</td><td>Seguridad en el código desde su escritura</td></tr>
+      <tr><td>Retroalimentado</td><td>Cambios y mejoras en el código tras la revisión</td></tr>
+      <tr><td>Secuencia abierta</td><td>Tests externos de seguridad en la web</td></tr>
+      <tr><td>Secuencia cerrada</td><td>Test de inyección SQL del propio equipo de programación</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>La auditoría como tipo de control</h3>
+  <div class="key"><span class="lbl">Muy importante</span><p>La auditoría es en sí un control de tipo:</p>
+    <ul>
+      <li><strong>Correctivo</strong>, porque mejora el sistema de control mediante recomendaciones sustentadas.</li>
+      <li><strong>Retroalimentado</strong>, porque actúa sobre un modelo de control que ya existe y se basa en hechos pasados.</li>
+      <li><strong>De secuencia abierta</strong>, porque es independiente: externa a la organización o a las funciones auditadas.</li>
+    </ul>
+  </div>
+
+  <h3>Etapas de un sistema de control</h3>
+  <ol class="steps">
+    <li><strong>Establecimiento de estándares</strong><span>Sobre qué se ejercerá control, cuáles son los valores deseables, con qué escalas y método de medición.</span></li>
+    <li><strong>Comparación o diagnóstico</strong><span>Resultados reales vs. resultados deseables.</span></li>
+    <li><strong>Determinación de acciones correctivas</strong><span>¿Cómo mejorar? ¿Es necesario mejorar?</span></li>
+    <li><strong>Ejecución de las acciones correctivas</strong><span>Si no se hace esto, las etapas anteriores no tuvieron sentido.</span></li>
+  </ol>
+
+  <h3>Elementos del control</h3>
+  <div class="flow">
+    <div class="f">Elemento a controlar</div><div class="ar">→</div>
+    <div class="f soft">Sensor</div><div class="ar">→</div>
+    <div class="f hl">Grupo de control</div><div class="ar">→</div>
+    <div class="f soft">Grupo activante</div>
+  </div>
+  <ul>
+    <li><strong>Elemento a controlar:</strong> aquello sobre lo que se ejerce el control.</li>
+    <li><strong>Sistema de control (control):</strong> el mecanismo que aplica el control.</li>
+    <li><strong>Sensor:</strong> mide o detecta el estado del elemento.</li>
+    <li><strong>Grupo de control:</strong> compara lo medido con lo esperado y decide.</li>
+    <li><strong>Grupo activante:</strong> ejecuta la acción correctiva sobre el elemento.</li>
+  </ul>
+
+  <h3>Objetivo de control</h3>
+  <div class="def"><span class="lbl">Definición</span><p>Los objetivos de control son “<strong>declaraciones del resultado deseado</strong> o propósito a ser alcanzado con la implementación del control”. El control es el <strong>medio</strong> por el cual se alcanza el objetivo de control. Se aplican tanto a procesos manuales como automatizados.</p></div>
+  <p>Ejemplos de objetivos de control:</p>
+  <ul>
+    <li>Mantener la información protegida contra accesos no autorizados.</li>
+    <li>Asegurar la integridad de la información.</li>
+    <li>Evitar la pérdida de información ante un corte o interrupción del sistema.</li>
+    <li>Garantizar un ingreso de datos confiable.</li>
+    <li>Denegar todo tráfico no autorizado en las redes de datos.</li>
+    <li>Evitar la interrupción de servicios críticos por periodos largos (más de 1 hora).</li>
+    <li>Garantizar el cumplimiento de normas internas en la operación de sistemas.</li>
+  </ul>
+
+  <h4>Ejemplos de elementos del control</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Elemento</th><th>Objetivo de control</th><th>Control</th><th>Sensor</th><th>Grupo de control</th><th>Grupo activante</th></tr></thead>
+    <tbody>
+      <tr><td>Acceso al celular</td><td>Que solo acceda la persona autorizada</td><td>Acceso por huella digital</td><td>Sensor de huella</td><td>Subsistema de comparación</td><td>Subsistema de acceso</td></tr>
+      <tr><td>Acceso físico a equipos de red</td><td>Evitar que extraños se conecten sin autorización</td><td>Gabinetes de protección física</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Phishing</td><td>Evitar que el personal sea víctima</td><td>Capacitación</td><td>Usuario</td><td>Usuario</td><td>Usuario, personal técnico</td></tr>
+      <tr><td>Tráfico de red</td><td>Evitar que el tráfico sea visto en tránsito</td><td>Protocolos seguros</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Fuego en sala de cómputo</td><td>Minimizar el impacto del fuego</td><td>Sistema contra incendios</td><td>Sensor de humo o llama</td><td>Subsistema de control</td><td>Subsistema de emisión</td></tr>
+      <tr><td>Fuego en sala de cómputo</td><td>Minimizar el impacto del fuego</td><td>Personal de seguridad</td><td>Alarma de fuego</td><td>Personal de seguridad</td><td>Personal de seguridad</td></tr>
+      <tr><td>Robo de equipos</td><td>Evitarlo y tener evidencia</td><td>Videovigilancia</td><td>Vigilante</td><td>Vigilante</td><td>Guardias, policía</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Un ejemplo integrado: inyección SQL</h3>
+  <h4>1. Modelar la amenaza</h4>
+  <div class="table-wrap"><table>
+    <tbody>
+      <tr><td>Amenaza</td><td>Tampering a través de inyección SQL</td></tr>
+      <tr><td>Descripción</td><td>Modificación no autorizada de la BD inyectando código SQL en formularios de registro de aplicaciones web</td></tr>
+      <tr><td>Vulnerabilidades</td><td>Código de la app web inseguro, consultas SQL no parametrizadas, testing de seguridad insuficiente, poco control de cambios en el código</td></tr>
+      <tr><td>Agente</td><td>Hacker</td></tr>
+      <tr><td>Activo</td><td>Base de datos del sistema</td></tr>
+      <tr><td>Valor en riesgo</td><td>Integridad</td></tr>
+    </tbody>
+  </table></div>
+  <h4>2. Controlar según las vulnerabilidades</h4>
+  <p>Se aplican los controles de la tabla anterior (preventivo, detectivo, correctivo, etc.).</p>
+  <h4>3. Identificar los componentes del sistema de control</h4>
+  <p>Objetivo de control: <strong>evitar la modificación no autorizada de la BD o minimizar el impacto</strong> de un cambio no autorizado desde la app web.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Control</th><th>Sensor</th><th>Grupo de control</th><th>Grupo activante</th></tr></thead>
+    <tbody>
+      <tr><td>Consultas SQL parametrizadas</td><td>—</td><td>—</td><td>Equipo de desarrollo</td></tr>
+      <tr><td>Test de seguridad a la app web</td><td>Resultados esperados vs. obtenidos</td><td>Tester</td><td>Equipo de desarrollo</td></tr>
+      <tr><td>Tests de seguridad externos</td><td>Resultados esperados vs. obtenidos</td><td>Ethical hacker</td><td>Equipo de desarrollo</td></tr>
+      <tr><td>Monitoreo de transacciones MySQL</td><td>Reglas IDS</td><td>Administrador de BD</td><td>Admin. de BD, programador</td></tr>
+      <tr><td>Recuperación con backups</td><td>—</td><td>Administrador de BD</td><td>Administrador de BD</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Otros escenarios para modelar amenazas</h4>
+  <p>Servicios de red en servidores Linux y Windows Server; redes en capa 2 y capa 3 (routers, firewalls, gateways); aplicaciones web en producción; cloud computing; seguridad perimetral (FW, IDS, IPS); gestión de identidad y acceso; redes inalámbricas; bases de datos corporativas; sistemas operativos de red y de clientes; amenazas físicas y ambientales a un datacenter. Los escenarios cambian según el servicio, la versión y la marca.</p>
+
+  <h3>Por qué no basta con el enfoque técnico</h3>
+  <p>Un enfoque muy técnico del control de TI sirve en muchos casos, pero nunca es suficiente desde el punto de vista empresarial. Necesitamos:</p>
+  <ul>
+    <li>Justificar los controles y su inversión.</li>
+    <li>Considerar las metas u objetivos del negocio.</li>
+    <li>Aplicar las buenas prácticas de COSO, pero orientadas a procesos de TI.</li>
+    <li>Un marco más integrador y genérico que se acomode a toda situación.</li>
+    <li>Saber <strong>qué</strong> controlar y <strong>por qué</strong>, más que <strong>cómo</strong>.</li>
+    <li>Que el control de TI sea función de la gerencia o gobierno de la empresa, no tanto del personal técnico: un <strong>gobierno de TI</strong>.</li>
+  </ul>
+  <div class="note"><span class="lbl">Conecta con</span><p>Esta es la puerta al tema 3: COBIT es ese marco integrador de gobierno y control de TI.</p></div>
+
+  <div class="review">
+    <h3>Repaso del tema 2</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Cómo define COSO el control?</summary><div><p>Las políticas, procedimientos, prácticas y estructuras organizacionales diseñadas para garantizar razonablemente que se alcancen los objetivos del negocio y que los eventos no deseados se prevengan, o se detecten y corrijan.</p></div></details>
+    <details><summary>Nombra los cinco componentes de COSO.</summary><div><p>Ambiente de control, evaluación del riesgo, actividades de control, información y comunicación, actividades de supervisión.</p></div></details>
+    <details><summary>¿Qué tipo de control es la auditoría y por qué?</summary><div><p>Correctivo (mejora el control con recomendaciones), retroalimentado (actúa sobre hechos pasados) y de secuencia abierta (es independiente y externa a lo auditado).</p></div></details>
+    <details><summary>Diferencia entre control preventivo, detectivo y correctivo.</summary><div><p>Preventivo: antes, evita la amenaza. Detectivo: durante, alerta cuando ocurre. Correctivo: después, minimiza el impacto.</p></div></details>
+    <details><summary>¿Cuáles son las cuatro etapas de un sistema de control?</summary><div><p>Establecer estándares, comparar o diagnosticar, determinar acciones correctivas y ejecutarlas.</p></div></details>
+    <details><summary>¿Qué es un objetivo de control y en qué se diferencia del control?</summary><div><p>El objetivo de control declara el resultado deseado; el control es el medio para alcanzarlo.</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== 03 -->
+<section class="module" id="m3" data-short="Gobierno de TI: COBIT y Val IT">
+  <header class="mhead">
+    <div class="num">TEMA 03</div>
+    <h2>Gobierno de TI: COBIT 4.1 y Val IT</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../COBIT%204_Val_IT.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>COBIT 4_Val_IT.pdf</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">COBIT es el marco de gobierno y control de TI; a su alrededor ISACA e ITGI construyeron otros marcos: Val IT para el valor de las inversiones, Risk IT para el riesgo y BMIS para la seguridad.</p>
+
+  <h3>COBIT 4.1: un mejor marco de gobierno de TI</h3>
+  <p>COBIT da soporte al gobierno de TI con un marco de trabajo que garantiza que:</p>
+  <div class="cards two">
+    <div class="card"><h5>TI está alineada con el negocio</h5></div>
+    <div class="card"><h5>TI habilita al negocio y maximiza los beneficios</h5></div>
+    <div class="card"><h5>Los recursos de TI se usan de manera responsable</h5></div>
+    <div class="card"><h5>Los riesgos de TI se administran apropiadamente</h5></div>
+  </div>
+  <h4>Los cuatro dominios de COBIT 4</h4>
+  <p>Para dar a la empresa la información que necesita, los recursos de TI se administran con un conjunto estructurado de procesos agrupados en cuatro dominios:</p>
+  <div class="flow">
+    <div class="f soft">Planear y organizar <br>(PO)</div><div class="ar">→</div>
+    <div class="f soft">Adquirir e implantar <br>(AI)</div><div class="ar">→</div>
+    <div class="f soft">Entregar y dar soporte <br>(DS)</div><div class="ar">→</div>
+    <div class="f hl">Monitorear y evaluar <br>(ME)</div>
+  </div>
+
+  <h3>GEIT: los marcos de gobierno</h3>
+  <div class="cards two">
+    <div class="card accent"><span class="tag">Control</span><h5>COBIT</h5><p>Control de TI. El marco central.</p></div>
+    <div class="card"><span class="tag">Valor</span><h5>Val IT</h5><p>Marco de entrega de valor sobre las inversiones de TI.</p></div>
+    <div class="card"><span class="tag">Riesgo</span><h5>Risk IT</h5><p>Marco de gestión de riesgos de TI (ITGI).</p></div>
+    <div class="card"><span class="tag">Seguridad</span><h5>BMIS</h5><p>Gestión de la seguridad con un enfoque orientado al negocio.</p></div>
+  </div>
+
+  <h3>Val IT</h3>
+  <p>El IT Governance Institute (ITGI) creó <strong>Val IT</strong> (<em>Value: Governance of IT Investments</em>), que ofrece buenas prácticas para alcanzar la máxima rentabilidad de las inversiones en TI.</p>
+  <div class="def"><span class="lbl">Objetivo</span><p>Ayudar a asegurar que las organizaciones <strong>consigan valor de las inversiones en TI</strong>, con un <strong>costo adecuado</strong> y un <strong>nivel de riesgo aceptable</strong>.</p></div>
+  <h4>Qué busca Val IT</h4>
+  <ul>
+    <li>Incrementar la comprensión y transparencia de costos, riesgos y beneficios, para una gestión mejor informada.</li>
+    <li>Incrementar la probabilidad de seleccionar las inversiones con mayor potencial de retorno.</li>
+    <li>Incrementar la probabilidad de éxito al ejecutar las inversiones.</li>
+    <li>Reducir el costo de algunas actividades tomando acciones correctivas.</li>
+    <li>Reducir el riesgo de “fallas” y “sorpresas”.</li>
+  </ul>
+
+  <h4>Relación entre Val IT y COBIT</h4>
+  <div class="vs">
+    <div class="card"><h5>Val IT</h5><p>Se centra en la <strong>toma de decisiones sobre la inversión</strong>: ¿estamos haciendo lo correcto? ¿obtenemos beneficios?</p></div>
+    <div class="card"><h5>COBIT</h5><p>Se enfoca en la <strong>ejecución</strong>: ¿lo estamos haciendo correctamente?</p></div>
+  </div>
+  <p>TI soporta los objetivos de negocio logrando un valor óptimo en las inversiones, guiado por un <strong>conjunto de principios</strong> aplicados en el proceso de gestión del valor (Val IT), que son posibles gracias a las <strong>prácticas clave de control de COBIT</strong>, medidas por métricas de desempeño y resultado.</p>
+
+  <h3>Dominios y procesos de Val IT</h3>
+  <div class="cards three">
+    <div class="card"><span class="tag">VG</span><h5>Gobierno del valor</h5>
+      <ul>
+        <li>VG1 Liderazgo informado y de confianza</li>
+        <li>VG2 Procesos definidos e implementados</li>
+        <li>VG3 Roles y responsabilidades definidos</li>
+        <li>VG4 Contabilidad apropiada y aceptada</li>
+        <li>VG5 Requisitos de información definidos</li>
+        <li>VG6 Requisitos de información establecidos</li>
+        <li>VG7 Estructuras organizacionales establecidas</li>
+        <li>VG8 Dirección estratégica establecida</li>
+        <li>VG9 Categorías de inversión establecidas</li>
+        <li>VG10 Cartera de inversión objetivo</li>
+        <li>VG11 Criterios de evaluación por categoría</li>
+      </ul>
+    </div>
+    <div class="card"><span class="tag">PM</span><h5>Gestión de cartera</h5>
+      <ul>
+        <li>PM1 Inventario de recursos humanos</li>
+        <li>PM2 Identificar requisitos de recursos</li>
+        <li>PM3 Análisis de la desviación</li>
+        <li>PM4 Plan de recursos</li>
+        <li>PM5 Monitorear el uso de recursos</li>
+        <li>PM6 Definir el umbral de inversión</li>
+        <li>PM7 Evaluar el caso de negocio</li>
+        <li>PM8 Puntuación relativa del caso de negocio</li>
+        <li>PM9 Visión global de la cartera</li>
+        <li>PM10 Decidir y comunicar la inversión</li>
+        <li>PM11 Lanzar y subdividir programas</li>
+        <li>PM12 Ejecución organizada de la cartera</li>
+        <li>PM13 Re-priorizar la cartera</li>
+        <li>PM14 Monitorear e informar la ejecución</li>
+      </ul>
+    </div>
+    <div class="card"><span class="tag">IM</span><h5>Gestión de la inversión</h5>
+      <ul>
+        <li>IM1 Definición de alto nivel de la oportunidad</li>
+        <li>IM2 Caso de negocio inicial</li>
+        <li>IM3 Comprender los programas candidatos</li>
+        <li>IM4 Análisis de alternativas</li>
+        <li>IM5 Plan del programa</li>
+        <li>IM6 Plan de realización de beneficios</li>
+        <li>IM7 Ciclo de vida de costos y beneficios</li>
+        <li>IM8 Caso de negocio detallado</li>
+        <li>IM9 Asignar responsables</li>
+        <li>IM10 Iniciar, planificar y lanzar</li>
+        <li>IM11 Gestionar el programa</li>
+        <li>IM12 Gestionar y seguir los beneficios</li>
+        <li>IM13 Modificar el caso de negocio</li>
+        <li>IM15 Monitorear e informar la ejecución</li>
+        <li>IM16 Retirar el programa</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><span class="lbl">Para memorizar</span><p><strong>VG</strong> decide las reglas del juego (gobierno), <strong>PM</strong> elige en qué invertir (cartera), <strong>IM</strong> hace que cada inversión entregue su valor (programa).</p></div>
+
+  <div class="review">
+    <h3>Repaso del tema 3</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Qué cuatro cosas garantiza COBIT 4.1?</summary><div><p>Que TI esté alineada con el negocio, que habilite al negocio y maximice beneficios, que los recursos se usen responsablemente y que los riesgos se administren apropiadamente.</p></div></details>
+    <details><summary>¿Cuáles son los cuatro dominios de COBIT 4?</summary><div><p>Planear y organizar (PO), adquirir e implantar (AI), entregar y dar soporte (DS), monitorear y evaluar (ME).</p></div></details>
+    <details><summary>¿Cuál es el objetivo de Val IT?</summary><div><p>Asegurar que las organizaciones consigan valor de sus inversiones en TI con un costo adecuado y un nivel de riesgo aceptable.</p></div></details>
+    <details><summary>¿En qué se diferencia el enfoque de Val IT del de COBIT?</summary><div><p>Val IT se centra en la decisión de inversión; COBIT en la ejecución.</p></div></details>
+    <details><summary>¿Cuáles son los tres dominios de Val IT?</summary><div><p>Gobierno del valor (VG), gestión de cartera (PM) y gestión de la inversión (IM).</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== 04 -->
+<section class="module" id="m4" data-short="Gerencia de sistemas">
+  <header class="mhead">
+    <div class="num">TEMA 04</div>
+    <h2>Gerencia de sistemas</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../Tema4_1_Gerencia_de_Sistemas.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Parte 1</a>
+      <a class="chip" href="../Tema4_2_Gerencia_de_Sistemas.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Parte 2</a>
+      <a class="chip" href="../Tema4_3_Gerencia_de_sistemas.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Parte 3</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">Dónde se ubica el departamento de sistemas en la organización, quiénes son los interesados en un proyecto, qué hace el auditor durante el desarrollo de un sistema y cómo crece el uso de TI según el modelo de Nolan.</p>
+
+  <h3>Posición del Dpto. de Sistemas en la organización</h3>
+  <div class="cards two">
+    <div class="card"><span class="tag">1er modelo</span><h5>Depende de una gerencia de área</h5><p>Directorio → Gerencia general → Gerencia administrativa y financiera → Dpto. de Sistemas (desarrollo, operación, administración de BD).</p></div>
+    <div class="card"><span class="tag">2do modelo</span><h5>Depende del nivel más alto</h5><p>La Dirección de TI reporta directamente al Directorio, al nivel de la Gerencia General.</p></div>
+    <div class="card"><span class="tag">3er modelo</span><h5>Múltiples áreas</h5><p>Una Dirección de TI central más divisiones de sistemas dentro de cada gerencia (finanzas, operaciones, comercial).</p></div>
+    <div class="card"><span class="tag">4to modelo</span><h5>Outsourcing</h5><p>Tercerizar la prestación de servicios informáticos a la organización.</p></div>
+  </div>
+
+  <h4>Ejemplo de estructura de una Dirección de TI</h4>
+  <ul class="tree">
+    <li><strong>Dirección de TI</strong>
+      <ul>
+        <li>Oficial de seguridad</li>
+        <li>Telecomunicaciones y redes: ingeniería de redes, soporte y monitoreo, servicios de valor agregado</li>
+        <li>Desarrollo y mantenimiento: modelaje, implementación, pruebas, mantenimiento</li>
+        <li>Operación: hardware, backups, software aplicativo, SO de escritorio, acceso a Internet / intranet</li>
+        <li>Soporte técnico: mesa de ayuda, problemas e incidentes</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Outsourcing como cuarto modelo</h3>
+  <p>La pregunta: ¿para qué desarrollar experiencia informática propia si una empresa de servicios puede hacerlo por nosotros?</p>
+  <div class="vs">
+    <div class="card"><h5>Por qué tercerizar</h5><ul><li>Ahorrar costos.</li><li>Responder a tiempo a necesidades que la unidad de sistemas no puede cubrir.</li><li>Concentrarse en las actividades propias de la organización.</li><li>Posponer inversiones de capital importantes.</li></ul></div>
+    <div class="card"><h5>Desventajas</h5><ul><li>No se cumplen los términos del contrato.</li><li>Costos ocultos.</li><li>Excesiva dependencia del proveedor.</li><li>Los riesgos del proveedor pasan a ser también de la organización.</li></ul></div>
+  </div>
+  <div class="key"><span class="lbl">Cómo minimizar los riesgos</span><p>Con un <strong>Acuerdo de Nivel de Servicio (SLA)</strong> bien balanceado que cubra: calidad de servicio, garantía de continuidad, <strong>derecho de auditoría al proveedor</strong>, e integridad, confidencialidad y disponibilidad de los datos.</p></div>
+
+  <h3>Planes estratégicos y comités de dirección</h3>
+  <p>La gerencia de sistemas se apoya en <strong>planes estratégicos de TI</strong> y en <strong>comités de dirección de sistemas de información</strong>.</p>
+  <div class="quote"><p>“Un proyecto de sistemas no solo es un proyecto de software, sino un proyecto de cambio del área usuaria para alcanzar nuevos objetivos.”</p><cite>Boria</cite></div>
+
+  <h4>Los stakeholders de un proyecto de sistemas</h4>
+  <p><strong>Stakeholders</strong> son las personas que tienen un compromiso o interés en un proyecto. Más allá de “usuarios, clientes y desarrolladores”, se pueden tipificar así:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Stakeholder</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td>Altos ejecutivos</td><td>Aprueban los recursos. Su compromiso asegura la participación de los demás.</td></tr>
+      <tr><td>Usuarios representantes</td><td>Representan al área usuaria, aprueban los proyectos, asumen la propiedad del sistema y participan en requerimientos, pruebas de aceptación y capacitación.</td></tr>
+      <tr><td>Comité de dirección del proyecto</td><td>Dirección general con representantes de las partes afectadas y técnicos. Revisa el avance, decide costos, cronogramas y personal; puede parar el proyecto y asesora decisiones de diseño.</td></tr>
+      <tr><td>Patrocinador</td><td>Financia el proyecto y le interesa su éxito medible. Suele ser un alto ejecutivo; es propietario de la aplicación y los datos; parte del comité.</td></tr>
+      <tr><td>Gerente del proyecto</td><td>Gestiona tiempos, costos y calidad; asegura la representación de los departamentos afectados y la calidad del sistema.</td></tr>
+      <tr><td>Gerente de desarrollo de sistemas</td><td>Se ocupa de las actividades técnicas, administra el equipo, asegura la compatibilidad con el entorno informático, el mantenimiento y el soporte operativo.</td></tr>
+      <tr><td>Jefe / experto de seguridad</td><td>Asegura que el diseño se adhiera a las políticas de seguridad y prueba la seguridad del sistema.</td></tr>
+      <tr><td>Encargado de SQA</td><td>Inspecciona las salidas de cada etapa para verificar el cumplimiento de requisitos.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>El comité de sistemas</h4>
+  <p>Trata planes, adquisiciones, aprobación de proyectos, outsourcing, centralización o descentralización, seguridad y otros temas. <strong>Formula, monitorea y corrige las políticas</strong>:</p>
+  <div class="vs">
+    <div class="card"><h5>Enfoque top-down</h5><p>Políticas <strong>gerenciales</strong>, que bajan desde la dirección.</p></div>
+    <div class="card"><h5>Enfoque bottom-up</h5><p>Políticas <strong>operativas</strong>, que suben desde la operación.</p></div>
+  </div>
+
+  <h3>Función del auditor en el desarrollo de sistemas</h3>
+  <ul>
+    <li>Identificar las áreas que requieren controles, en reuniones con miembros clave del Dpto. de Sistemas y usuarios.</li>
+    <li>Determinar y clasificar los principales riesgos para seleccionar controles apropiados.</li>
+    <li>Identificar los controles.</li>
+    <li>Discutir las decisiones de diseño sobre la implementación de controles en la aplicación.</li>
+    <li>Monitorear el desarrollo para asegurar que se implementen los controles y las <strong>pistas de auditoría</strong>.</li>
+    <li>Participar en las revisiones post-operación del sistema.</li>
+  </ul>
+  <div class="cards two">
+    <div class="card"><span class="tag">Gestión del proyecto</span><ul><li>Asesorar al equipo en el análisis de riesgos de cada fase.</li><li>Evaluar la capacidad del grupo para entregar a tiempo.</li><li>Evaluar la documentación de cada fase: objetivos, productos, calendario, estimación económica.</li></ul></div>
+    <div class="card"><span class="tag">Requerimientos y análisis</span><ul><li>Comprobar con los usuarios la exactitud del documento de requerimientos.</li><li>Ver que todos los grupos de usuarios estén representados.</li><li>Examinar que el diseño conceptual defina los controles.</li><li>Examinar la congruencia entre requerimientos y diseño.</li></ul></div>
+    <div class="card"><span class="tag">Diseño y programación</span><ul><li>Comprobar los cuatro niveles de diseño: arquitectura, datos, procedimientos e interfaz.</li><li>Examinar los controles de entrada, procesamiento y salida.</li><li>Evaluar la participación del usuario y las pistas de auditoría.</li><li>Verificar cambios documentados y aprobados, cálculos clave, gestión de errores, plan de calidad y legibilidad del código.</li></ul></div>
+    <div class="card"><span class="tag">Fase de prueba</span><ul><li>Participar en la prueba del sistema.</li><li>Comprobar que el plan de prueba esté completo.</li><li>Probar controles y seguridad con distintos casos.</li><li>Revisar que la documentación del sistema y del usuario esté completa y coincida con lo hecho.</li></ul></div>
+  </div>
+
+  <h3>El modelo de Nolan del crecimiento de TI</h3>
+  <p>Nolan propone un modelo para <strong>racionalizar, prever, administrar y controlar</strong> el uso de los recursos informáticos de una organización.</p>
+  <ul>
+    <li>Da a los gerentes un marco para analizar inversiones en TI según la etapa en que está la organización.</li>
+    <li>Identifica fases de crecimiento buscando maximizar el retorno sobre la inversión.</li>
+    <li>Ayuda a que el cambio tecnológico no sea traumático.</li>
+    <li>En la última etapa, las inversiones en TI dan mejores y mayores resultados económicos.</li>
+  </ul>
+  <p><strong>Factores clave de crecimiento:</strong> gerenciamiento (planificación y control), aplicaciones, usuarios (conocimiento y pericia) y recursos de TI (especialistas y tecnología).</p>
+
+  <div class="stairs" role="img" aria-label="Seis fases de Nolan en escalera ascendente">
+    <div><b>F1</b>Iniciación</div>
+    <div><b>F2</b>Crecimiento</div>
+    <div><b>F3</b>Control</div>
+    <div><b>F4</b>Integración</div>
+    <div><b>F5</b>Arquitectura</div>
+    <div><b>F6</b>Difusión masiva</div>
+  </div>
+  <div class="stairs-axis"><span>Menor madurez</span><span>Mayor madurez</span></div>
+
+  <div class="phases">
+    <div class="phase"><div class="ph-h"><span class="badge">F1</span><h5>Iniciación</h5></div><p>Se incorporan recursos en administración y finanzas para automatizar tareas repetitivas y de gran volumen (contabilidad). Nace el centro de procesamiento de datos, cuyos especialistas deciden qué necesita cada sector. Buenos resultados iniciales.</p>
+      <dl><div><dt>Usuarios</dt><dd>Conocimiento limitado, solo para operar los pocos sistemas.</dd></div><div><dt>Aplicaciones</dt><dd>Soporte operativo aislado (contabilidad, sueldos, personal); todavía no forman un sistema de información.</dd></div><div><dt>Gerencia</dt><dd>Poco involucrada; control débil o inexistente.</dd></div><div><dt>Recursos de TI</dt><dd>Empiezan a incorporarse, sin políticas ni procedimientos; el personal se especializa en programar.</dd></div></dl></div>
+    <div class="phase"><div class="ph-h"><span class="badge">F2</span><h5>Crecimiento (contagio)</h5></div><p>El éxito anterior alienta el uso de TI en toda la organización. Sube mucho el presupuesto, se automatizan procesos y la demanda de los usuarios supera a los desarrolladores. El centro de cómputo gana relevancia.</p>
+      <dl><div><dt>Usuarios</dt><dd>Aparecen usuarios “especializados” que ven en TI una oportunidad de carrera.</dd></div><div><dt>Aplicaciones</dt><dd>Más demanda, aplicaciones especiales por sector, se adopta una metodología de desarrollo.</dd></div><div><dt>Gerencia</dt><dd>Aún no hay control de inversiones, pero se toma conciencia de que hacen falta políticas.</dd></div><div><dt>Recursos de TI</dt><dd>Incorporación masiva sin normalización; el centro de cómputo depende de administración y se ve como centro de gasto.</dd></div></dl></div>
+    <div class="phase"><div class="ph-h"><span class="badge">F3</span><h5>Control</h5></div><p>Se desbordan los controles: islas informáticas y desgobierno. Lo primero pasan a ser las ventajas reales para el usuario; se buscan integración, aplicaciones gerenciales y políticas de uso. Es la fase de <strong>transición</strong> hacia la madurez.</p>
+      <dl><div><dt>Usuarios</dt><dd>Muchos usuarios experimentados que participan en el desarrollo y el soporte.</dd></div><div><dt>Aplicaciones</dt><dd>Automatización de procesos, crecen los costos de mantenimiento, se piden aplicaciones para decidir.</dd></div><div><dt>Gerencia</dt><dd>Manejo racional, prioriza los proyectos con mayor retorno; se hacen planes de sistemas.</dd></div><div><dt>Recursos de TI</dt><dd>El centro de cómputo pasa a los niveles más altos; normas y políticas de desarrollo y uso.</dd></div></dl></div>
+    <div class="phase"><div class="ph-h"><span class="badge">F4</span><h5>Integración</h5></div><p>Se integran los sistemas sectoriales en un único sistema global, con tecnologías de centralización y comunicación de datos. Toda aplicación se piensa interrelacionada y se adoptan estándares.</p>
+      <dl><div><dt>Usuarios</dt><dd>Más acceso a información de otras áreas; priorizan los objetivos de la organización.</dd></div><div><dt>Aplicaciones</dt><dd>Más productividad de desarrollo; división entre sistemas corporativos y departamentales.</dd></div><div><dt>Gerencia</dt><dd>La información es ventaja competitiva: TI ya no es gasto, sino <strong>inversión</strong>.</dd></div><div><dt>Recursos de TI</dt><dd>Nuevas especialidades, red LAN que integra todo, BD eficientes, soporte total.</dd></div></dl></div>
+    <div class="phase"><div class="ph-h"><span class="badge">F5</span><h5>Arquitectura</h5></div><p>Los cuatro factores están maduros; se piensa en el valor estratégico de TI para competir y sobrevivir. TI se aplica hacia afuera (proveedores, clientes) y la información se descentraliza con BD distribuidas.</p>
+      <dl><div><dt>Usuarios</dt><dd>Altamente competentes; entienden la arquitectura del procesamiento.</dd></div><div><dt>Aplicaciones</dt><dd>Procesos estratégicos automatizados, medidos en desarrollo y operación.</dd></div><div><dt>Gerencia</dt><dd>TI como recurso estratégico para adaptarse rápido a los cambios.</dd></div><div><dt>Recursos de TI</dt><dd>Tecnología de punta y facilidad para adoptar otras.</dd></div></dl></div>
+    <div class="phase dashed"><div class="ph-h"><span class="badge">F6</span><h5>Difusión masiva</h5></div><p>Todavía no está caracterizada del todo: política de downsizing, organización más flexible y rápida, tecnología orientada a procesos externos, competencia global y las mismas actividades con la mitad del personal. Sus factores clave aún no están definidos.</p></div>
+  </div>
+
+  <div class="review">
+    <h3>Repaso del tema 4</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Cuáles son los cuatro modelos de ubicación del Dpto. de Sistemas?</summary><div><p>Dependiente de una gerencia de área, dependiente del nivel más alto, múltiples áreas (divisiones de sistemas por gerencia) y outsourcing.</p></div></details>
+    <details><summary>¿Cómo se minimizan los riesgos del outsourcing?</summary><div><p>Con un SLA bien balanceado: calidad de servicio, garantía de continuidad, derecho de auditoría al proveedor y protección de la integridad, confidencialidad y disponibilidad de los datos.</p></div></details>
+    <details><summary>¿Quién financia el proyecto y quién puede pararlo?</summary><div><p>Lo financia el patrocinador. Puede pararlo el comité de dirección del proyecto.</p></div></details>
+    <details><summary>¿Qué hace el auditor en la fase de diseño y programación?</summary><div><p>Comprueba los cuatro niveles de diseño, examina controles de entrada, procesamiento y salida, las pistas de auditoría, que los cambios estén documentados y aprobados, los cálculos clave, la gestión de errores y la legibilidad del código.</p></div></details>
+    <details><summary>Nombra las fases de Nolan en orden.</summary><div><p>Iniciación, crecimiento (contagio), control, integración, arquitectura y difusión masiva.</p></div></details>
+    <details><summary>¿En qué fase de Nolan TI pasa de ser gasto a ser inversión?</summary><div><p>En la fase 4, integración.</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== 05 -->
+<section class="module" id="m5" data-short="El proceso de auditoría">
+  <header class="mhead">
+    <div class="num">TEMA 05</div>
+    <h2>El proceso de auditoría de sistemas de información</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../Conf4_Proceso%20de%20Auditor%C3%ADa_SIS.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Conf4_Proceso de Auditoría_SIS.pdf</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">Cómo se hace una auditoría de principio a fin: quién puede hacerla, cómo se planifica, cómo se evalúan los riesgos, cómo se recoge evidencia y cómo se redacta el informe.</p>
+
+  <div class="def"><span class="lbl">Auditoría · ISACA</span><p>“Proceso sistemático por el cual un equipo o persona <strong>calificada, competente e independiente</strong> obtiene y evalúa objetivamente <strong>evidencia</strong> con respecto a afirmaciones sobre un proceso, con el fin de formarse una <strong>opinión</strong> e informar sobre el grado en que se implementan dichas afirmaciones.”</p></div>
+
+  <h3>Cualidades de un buen auditor</h3>
+  <div class="cards two">
+    <div class="card"><h5>Independencia</h5><ul><li><strong>Profesional:</strong> actúa con independencia del grupo auditado. Sin amistades, citas, lenguaje sugerente, fiestas ni almuerzos.</li><li><strong>Organizacional:</strong> ni el auditor ni su organización tienen interés especial en la organización auditada.</li></ul></div>
+    <div class="card"><h5>Calificado y competente</h5><ul><li>Se rige por el código de ética profesional.</li><li>Se rige por los estándares de ISACA (ITAF).</li><li>Tiene competencia y cuidado profesional.</li><li>Tiene las habilidades y conocimientos necesarios.</li><li>Sigue un programa de educación continua.</li></ul></div>
+  </div>
+
+  <h3>Planear una auditoría</h3>
+  <ul>
+    <li><strong>Corto plazo:</strong> ¿qué hay que auditar este año?</li>
+    <li><strong>Largo plazo:</strong> ¿qué deberíamos auditar en el futuro?</li>
+    <li><strong>¿Qué probar primero?</strong> Los procesos más susceptibles a riesgos, los sistemas que están cambiando mucho, las regulaciones que hay que probar o las nuevas que nos afectan, y las herramientas de evaluación nuevas disponibles.</li>
+  </ul>
+  <div class="cards">
+    <div class="card"><h5>Agendar</h5><p>No se puede probar todo este año o semestre.</p></div>
+    <div class="card"><h5>Muestrear</h5><p>Probar distintos componentes al azar: transacciones, dispositivos, almacenamiento, SO.</p></div>
+    <div class="card"><h5>Priorizar</h5><p>Probar primero lo sujeto a riesgos más altos.</p></div>
+    <div class="card"><h5>Automatizar</h5><p>Usar herramientas que faciliten las pruebas.</p></div>
+  </div>
+  <h4>Ejemplo: tabla de planificación de auditorías</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Área</th><th>Fechas</th><th>Última auditoría</th><th>Responsable</th></tr></thead>
+    <tbody>
+      <tr><td>PNPs de registro</td><td>Ene–Mar</td><td>Nunca</td><td>Auditor interno</td></tr>
+      <tr><td>Continuidad del negocio</td><td>Abr–Jun</td><td>2018</td><td>Gerente de TI, consultor en seguridad</td></tr>
+      <tr><td>Privacidad de datos personales y derechos de acceso</td><td>Jul–Sep</td><td>Nunca</td><td>Auditor interno</td></tr>
+      <tr><td>Tests de intrusión</td><td>Oct–Dic</td><td>2018</td><td>Gerente de TI, consultor en seguridad</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Auditar un sistema de información</h3>
+  <div class="def"><span class="lbl">Definición</span><p>Auditoría de SI es “cualquier auditoría que evalúe total o parcialmente el <strong>sistema automatizado</strong> de procesamiento de información, los <strong>procesos no automatizados</strong> relacionados y sus <strong>interfaces</strong>”.</p></div>
+  <p><strong>Objetivos:</strong> reducir el riesgo y probar la conformidad con las políticas, normas y procedimientos (PNPs) de la empresa, los estándares y las regulaciones del entorno.</p>
+
+  <div class="flow-caption">Proceso simplificado</div>
+  <div class="flow">
+    <div class="f soft">Planear y obtener información</div><div class="ar">→</div>
+    <div class="f soft">Revisar el control interno</div><div class="ar">→</div>
+    <div class="f soft">Pruebas de cumplimiento y sustantivas</div><div class="ar">→</div>
+    <div class="f hl">Preparar y presentar el informe</div>
+  </div>
+
+  <h3>Carta de auditoría</h3>
+  <p>Documento que debe estar <strong>aprobado por un nivel apropiado</strong> de la organización. Define:</p>
+  <div class="cards">
+    <div class="card"><h5>Responsabilidades</h5></div>
+    <div class="card"><h5>Autoridad</h5></div>
+    <div class="card"><h5>Objetivos</h5></div>
+    <div class="card"><h5>Obligación de rendir cuentas</h5></div>
+  </div>
+  <p>En una auditoría externa (o como parte de una interna) se firma además un <strong>contrato de auditoría</strong> que fija el <strong>alcance</strong>.</p>
+
+  <h3>Ejecución de una auditoría</h3>
+  <p>Planeación preliminar (riesgos, objetivos, alcance) → programa de auditoría → procedimientos → recolección de evidencia → evaluación de fortalezas y debilidades del control → informe de auditoría → seguimiento y monitoreo. Todo con <strong>objetividad</strong>.</p>
+
+  <h3>Paso 1 · Planeación</h3>
+  <ul>
+    <li>Entender a fondo el ambiente: misión, visión, objetivos de negocio, procesos involucrados, requerimientos de información y de procesamiento (COBIT), tecnología.</li>
+    <li>Revisar auditorías previas.</li>
+    <li>Identificar políticas, estándares, buenas prácticas y estructura de la organización.</li>
+    <li>Evaluar el análisis de riesgos de la gerencia y hacer un análisis propio.</li>
+    <li>Hacer una revisión preliminar del control interno.</li>
+    <li>Establecer alcance y objetivos, desarrollar la estrategia, asignar recursos humanos.</li>
+  </ul>
+  <div class="warn"><span class="lbl">Ojo</span><p>El plan debe estar acorde a los <strong>recursos</strong> disponibles, y las <strong>leyes y regulaciones</strong> del entorno pueden afectar la planificación.</p></div>
+
+  <h4>Auditoría basada en riesgos</h4>
+  <p>Permite determinar prioridades y asignar los recursos escasos a los riesgos más altos; ayuda a determinar la <strong>materialidad</strong> y la extensión y tipo de las pruebas.</p>
+  <div class="cards two">
+    <div class="card"><h5>Riesgo inherente</h5><p>Siempre está presente y existe sin ningún control. <em>Ej.: riesgo de mercado, de país, de custodia.</em></p></div>
+    <div class="card"><h5>Riesgo de control</h5><p>Que un error material <strong>no sea prevenido ni detectado</strong> por los controles existentes.</p></div>
+    <div class="card"><h5>Riesgo de detección</h5><p>Que el auditor use un procedimiento inadecuado y concluya que no hay errores materiales cuando sí los hay.</p></div>
+    <div class="card"><h5>Materialidad</h5><p>Que un error no controlado sea <strong>significativo</strong> para la gerencia. Un error menor puede no ser material, pero combinado con otros puede poner en riesgo todo el proceso.</p></div>
+  </div>
+  <p><strong>Marcos aplicables:</strong> Risk IT, ISO 27005, MAGERIT, ISO 31000, OCTAVE-S / Allegro, AS/NZS 4360, OWASP, OSSTMM, entre otros.</p>
+
+  <h4>Evidencia</h4>
+  <div class="cards three">
+    <div class="card accent"><h5>Suficiente</h5><p>En cantidad, para respaldar el juicio.</p></div>
+    <div class="card accent"><h5>Relevante</h5><p>Importante; apoya un hecho material.</p></div>
+    <div class="card accent"><h5>Competente</h5><p>Confiable.</p></div>
+  </div>
+  <p>Una evidencia puede ser más confiable que otra según: la <strong>independencia</strong> y las <strong>credenciales</strong> de quien la provee, su <strong>objetividad</strong> y el <strong>tiempo</strong> durante el que está disponible.</p>
+
+  <h3>Paso 2 · Programa de auditoría</h3>
+  <p>Desarrollar en detalle el programa y los procedimientos (pruebas), asignando tiempos, recursos y responsables. Se usa <strong>ITAF</strong> (el marco de estándares de ISACA) para añadir detalle, y se definen las <strong>pruebas de cumplimiento</strong> y las <strong>pruebas sustantivas</strong>.</p>
+
+  <h3>Paso 3 · Recolección de evidencia</h3>
+  <div class="vs">
+    <div class="card"><h5>Pruebas de cumplimiento</h5><p>Determinan si los <strong>controles se aplican</strong> conforme a las políticas y procedimientos de la dirección. <em>¿Los controles están definidos y se aplican de forma consistente?</em></p>
+      <ul><li>Checklists de cumplimiento</li><li>Revisión de normas y procedimientos</li><li>Revisión de pistas de la aplicación, reconstrucción de transacciones</li><li>Control de acceso y de cambios en programas</li><li>Documentación de procedimientos y del código</li><li>Auditoría de licencias, revisión de logs, seguimiento de excepciones</li></ul></div>
+    <div class="card"><h5>Pruebas sustantivas</h5><p>Pruebas analíticas de la <strong>integridad, exactitud o validez de los datos</strong>: las cifras del sistema y las transacciones que las respaldan. <em>¿Las transacciones se procesan con exactitud?</em></p>
+      <ul><li>Muestreo de transacciones y documentos</li><li>Análisis de integridad de la BD</li><li>Pruebas de usabilidad y rendimiento</li><li>Casos de abuso</li><li>Doble verificación del procesamiento</li><li>Validación de cálculos, verificación de errores</li></ul></div>
+  </div>
+  <div class="key"><span class="lbl">Regla clave</span><p>Las pruebas de cumplimiento <strong>definen el alcance</strong> de las sustantivas: <strong>si el cumplimiento es pobre, deben incrementarse las pruebas sustantivas</strong>.</p></div>
+
+  <h4>Técnicas manuales para recolectar evidencia</h4>
+  <p>Entrevista, observación, cuestionarios, checklist, trazas, cursogramas o flujogramas, muestreo estadístico y no estadístico (apoyado con herramientas GAS), revisión de documentos y análisis comparativo.</p>
+
+  <h4>Técnicas asistidas por computador (CAATs)</h4>
+  <p>Verifican tanto el <strong>procesamiento</strong> como sus <strong>resultados</strong>: confirman y comprueban el proceso y el resultado.</p>
+  <div class="cards two">
+    <div class="card"><h5>Vaciado de archivos</h5><p>Un programa de auditoría procesa los datos y produce resultados para el informe.</p></div>
+    <div class="card"><h5>Simulación en paralelo</h5><p>Los mismos datos reales y archivo maestro pasan por el programa real y por un programa simulado; se comparan los resultados.</p></div>
+    <div class="card"><h5>Datos de prueba</h5><p>Se procesan datos de prueba con la aplicación en ejecución y se comparan con resultados precalculados.</p></div>
+    <div class="card"><h5>Prueba integrada</h5><p>El auditor mete datos de prueba junto con los datos reales del usuario; se separan y comparan los resultados de prueba con los precalculados.</p></div>
+    <div class="card"><h5>Operación paralela</h5><p>Se procesa con el sistema nuevo y el anterior a la vez y se comparan.</p></div>
+    <div class="card"><h5>Archivo log de auditoría</h5><p>Un módulo de auditoría dentro de la aplicación selecciona y registra datos durante el procesamiento.</p></div>
+  </div>
+
+  <h3>Paso 4 · Informe de auditoría</h3>
+  <h4>Ejemplo de informe</h4>
+  <div class="table-wrap"><table>
+    <tbody>
+      <tr><td>Título</td><td>Informe de auditoría de la interfaz web de acceso a las BD de estudiantes de la Universidad SFX</td></tr>
+      <tr><td>Objetivo</td><td>Determinar la seguridad de la interfaz web para las BD de estudiantes</td></tr>
+      <tr><td>Alcance</td><td>Pruebas de intrusión en las BD web de programación, becas, aula virtual y calificaciones</td></tr>
+      <tr><td>Periodo</td><td>21 a 28 de junio de 2019</td></tr>
+      <tr><td>Criterios</td><td>Top amenazas OWASP, PCI DSS, Top 20 Controls, pruebas de penetración web CEH</td></tr>
+      <tr><td>Compromisos de la gerencia</td><td>Según la carta de compromiso: estableció controles internos efectivos, cumple las normas, provee la documentación necesaria y acceso como usuario estudiante</td></tr>
+      <tr><td>Resumen ejecutivo</td><td>Hubo debilidades materiales: las interfaces A y B eran seguras, C y D necesitan seguridad adicional</td></tr>
+      <tr><td>Hallazgos</td><td>Ataques exitosos y correcciones recomendadas</td></tr>
+      <tr><td>Evidencias</td><td>Anexo A: papel, digital, fotos, videos, audios</td></tr>
+      <tr><td>Cierre</td><td>Firma y fecha de entrega</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Cómo reportar un hallazgo</h4>
+  <div class="flow">
+    <div class="f soft">Condición</div><div class="ar">→</div>
+    <div class="f soft">Criterio</div><div class="ar">→</div>
+    <div class="f soft">Causa</div><div class="ar">→</div>
+    <div class="f soft">Efecto</div><div class="ar">→</div>
+    <div class="f hl">Recomendación</div>
+  </div>
+
+  <h4>Secciones del informe</h4>
+  <div class="table-wrap"><table>
+    <tbody>
+      <tr><td>Alcance</td><td>Tema y límites de la auditoría (organización, división, proceso, aplicación, plataforma o red), periodo revisado y cuándo se hizo.</td></tr>
+      <tr><td>Representación de la gerencia</td><td>Afirmaciones formales de la gerencia sobre la efectividad de los controles: qué criterios de información, estándares o regulaciones cumple.</td></tr>
+      <tr><td>Objetivos</td><td>Por qué auditamos. Suelen expresarse como “determinar si…”, p. ej. “determinar si la aplicación cumple con PCI DSS”.</td></tr>
+      <tr><td>Criterios</td><td>Estándares y puntos de referencia contra los que se evalúa: contratos, SLAs, políticas; o, si no existen, los de ISACA, otros expertos, leyes o criterios propios del trabajo.</td></tr>
+      <tr><td>Hallazgos, conclusiones y recomendaciones</td><td>Se reportan cuando hace falta una acción para corregir una deficiencia.</td></tr>
+      <tr><td>Opinión</td><td>Declaración formal del auditor sobre si los hallazgos respaldan que se cumplieron los criterios.</td></tr>
+      <tr><td>Resumen ejecutivo</td><td>Documento conciso con la necesidad, los hallazgos y la recomendación. No es obligatorio según ITAF, pero muy recomendable: a menudo es lo único que leen los altos ejecutivos.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="review">
+    <h3>Repaso del tema 5</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Cuáles son las dos formas de independencia del auditor?</summary><div><p>Profesional (sin vínculos con el grupo auditado) y organizacional (sin interés especial en la organización auditada).</p></div></details>
+    <details><summary>¿Cuáles son los cuatro pasos del proceso simplificado de auditoría?</summary><div><p>Planear y obtener información; revisar el control interno; realizar pruebas de cumplimiento y sustantivas; preparar y presentar el informe.</p></div></details>
+    <details><summary>¿Qué define la carta de auditoría?</summary><div><p>Responsabilidades, autoridad, objetivos y obligación de rendir cuentas. Debe estar aprobada por un nivel apropiado.</p></div></details>
+    <details><summary>Diferencia entre riesgo inherente, de control y de detección.</summary><div><p>Inherente: existe sin ningún control. De control: los controles no previenen ni detectan un error material. De detección: el auditor no detecta un error material que sí existe.</p></div></details>
+    <details><summary>¿Qué características debe tener la evidencia?</summary><div><p>Suficiente, relevante y competente (confiable).</p></div></details>
+    <details><summary>¿Qué pasa si las pruebas de cumplimiento dan un resultado pobre?</summary><div><p>Se incrementan las pruebas sustantivas.</p></div></details>
+    <details><summary>¿Qué cinco elementos tiene un hallazgo?</summary><div><p>Condición, criterio, causa, efecto y recomendación.</p></div></details>
+    <details><summary>¿Qué diferencia hay entre simulación en paralelo y datos de prueba?</summary><div><p>En la simulación en paralelo se usan datos reales con un programa simulado del auditor; en datos de prueba se usan datos ficticios con la aplicación real y se comparan con resultados precalculados.</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== 06 -->
+<section class="module" id="m6" data-short="Pruebas y herramientas">
+  <header class="mhead">
+    <div class="num">TEMA 06</div>
+    <h2>Pruebas de auditoría y herramientas</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../Conf%205%20Pruebas%20de%20Auditor%C3%ADa%20y%20Herramientas_SIS.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Conf 5 Pruebas de Auditoría y Herramientas_SIS.pdf</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">Qué dicen los estándares de ISACA sobre la evidencia, qué recursos manuales tiene el auditor, cómo pensar “al revés” con casos de abuso y árboles de ataque, y qué software se usa en la práctica.</p>
+
+  <div class="note"><span class="lbl">Repaso rápido</span><p>Las <strong>pruebas de cumplimiento</strong> verifican que los controles se apliquen; las <strong>sustantivas</strong> verifican la integridad, exactitud y validez de los datos. Detalle en el tema 5.</p></div>
+
+  <h3>Estándar 1205 · Evidencia</h3>
+  <ul>
+    <li><strong>1205.1</strong> Los profesionales deben obtener evidencias <strong>suficientes y apropiadas</strong> para llegar a conclusiones razonables.</li>
+    <li><strong>1205.2</strong> Deben <strong>evaluar la suficiencia</strong> de la evidencia obtenida para respaldar las conclusiones y lograr los objetivos.</li>
+  </ul>
+
+  <h3>Guía 2205 · Evidencia</h3>
+  <h4>2.1 Tipos de evidencia</h4>
+  <div class="cards two">
+    <div class="card"><h5>Procesos observados y elementos físicos</h5><p>Observación de actividades y funciones de SI. <em>Ej.: un sistema de monitoreo de red funcionando, el inventario de medios en un almacén externo.</em></p></div>
+    <div class="card"><h5>Evidencia documental</h5><p>En papel u otro medio: políticas y procedimientos, extracciones de datos, registros de transacciones, listados de programas.</p></div>
+    <div class="card"><h5>Afirmaciones escritas y orales</h5><p>Representaciones de los auditados sobre la existencia y efectividad de los controles internos.</p></div>
+    <div class="card"><h5>Resultados de análisis</h5><p>Comparaciones, simulaciones, cálculos y razonamiento. <em>Ej.: comparar el rendimiento con otras empresas, ratios de error entre aplicaciones, repetir procesos o controles.</em></p></div>
+  </div>
+
+  <h4>2.2 Obtener evidencia</h4>
+  <ul>
+    <li><strong>2.2.1</strong> La evidencia incluye: procedimientos realizados, sus resultados, documentos fuente y registros, y documentación de que el trabajo cumple leyes, regulaciones y políticas.</li>
+    <li><strong>2.2.2</strong> Si la evidencia oral es crítica, hay que obtener <strong>confirmación escrita o electrónica</strong> y buscar evidencia alternativa que la corrobore.</li>
+    <li><strong>2.2.3</strong> Considerar: el tiempo, esfuerzo y costo frente a cuánto reduce el riesgo; la importancia de la materia evaluada; y la evidencia electrónica que puede perderse con el tiempo (registros sobrescritos o en memoria).</li>
+    <li><strong>2.2.4</strong> Los procedimientos dependen del SI, los tiempos, el alcance y el juicio profesional; pueden ser manuales, CAATs o ambos.</li>
+  </ul>
+  <p>Procedimientos que se deben considerar:</p>
+  <div class="cards">
+    <div class="card"><h5>Investigación y confirmación</h5></div>
+    <div class="card"><h5>Observación</h5></div>
+    <div class="card"><h5>Inspección</h5></div>
+    <div class="card"><h5>Procedimientos analíticos</h5></div>
+    <div class="card"><h5>Recálculos</h5></div>
+    <div class="card"><h5>Reejecución</h5></div>
+    <div class="card"><h5>Ingeniería social</h5></div>
+    <div class="card"><h5>Métodos de pentesting</h5></div>
+  </div>
+
+  <h4>2.3 Evaluar evidencia</h4>
+  <p>La evidencia es generalmente <strong>más confiable</strong> cuando:</p>
+  <ul>
+    <li>Está por escrito, en lugar de ser una representación oral.</li>
+    <li>La obtiene directamente el auditor, no indirectamente a través de la entidad auditada.</li>
+    <li>Proviene de fuentes independientes.</li>
+    <li>Está certificada por un tercero independiente.</li>
+    <li>La mantiene un tercero independiente.</li>
+  </ul>
+
+  <h3>Recursos manuales del auditor</h3>
+  <ul>
+    <li><strong>Modelado de procesos</strong> o diagramas de flujo.</li>
+    <li><strong>Entrevistas</strong> basadas en objetivos de control COBIT.</li>
+    <li><strong>Cuestionarios</strong>: diseñar, ejecutar, tabular, concluir.</li>
+    <li><strong>Checklists</strong>: diseñar, ejecutar, evaluar, concluir.</li>
+    <li><strong>Observación</strong> (video, fotografías): no hay mejor evidencia.</li>
+    <li><strong>Muestreo</strong> (semiautomatizado o automatizado).</li>
+  </ul>
+  <h4>Ejemplo de flujograma: proceso de adquisiciones</h4>
+  <ol class="steps">
+    <li><strong>Unidad solicitante</strong><span>Llena la solicitud de compra o servicio; se ingresa al sistema y se imprime con el oficio.</span></li>
+    <li><strong>Liquidadora presupuestaria</strong><span>Certifica el presupuesto. ¿Existe presupuesto?</span></li>
+    <li><strong>Cotizaciones</strong><span>Se ingresan, imprimen y entregan a proveedores; las respuestas se cargan al sistema.</span></li>
+    <li><strong>Cuadro comparativo</strong><span>El sistema lo genera y se imprime para adjudicar la compra.</span></li>
+    <li><strong>Unidad administrativa</strong><span>Actualiza los datos del proveedor ganador, imprime la orden de compra y envía los documentos originales.</span></li>
+    <li><strong>Contabilidad</strong><span>Emite el cheque, lo entrega al proveedor y consolida la compra.</span></li>
+  </ol>
+
+  <h3>Pruebas sustantivas con pensamiento opuesto</h3>
+  <p>Ejemplos: <strong>casos de abuso</strong> frente a casos de uso, <strong>modelado de amenazas</strong> y <strong>análisis de datos</strong> (como el caso de las elecciones 2019).</p>
+  <div class="key"><span class="lbl">Pensamiento opuesto</span><p>Un caso de uso describe lo que el usuario legítimo hace; un <strong>caso de abuso</strong> describe lo que un atacante haría con el mismo sistema. Pensar así revela pruebas nuevas.</p></div>
+
+  <h4>Árbol de ataque: suplantar a un docente en e-campus</h4>
+  <ul class="tree">
+    <li><span class="goal">Spoofing de un docente en e-campus</span>
+      <ul>
+        <li>Obtener credenciales legítimas
+          <ul>
+            <li>Software malicioso: bajar un troyano o virus <span class="cm">antispyware</span>, instalar un keylogger <span class="cm">requiere acceso físico</span></li>
+            <li>Captura en tránsito <span class="cm">SSL</span></li>
+            <li>Atacar la BD <span class="cm">hardening de BD</span></li>
+            <li>Poco control en el cambio de contraseñas: por fuerza bruta <span class="cm">contraseñas fuertes</span>, por equivalencia</li>
+          </ul>
+        </li>
+        <li>Falsificar credenciales: credenciales predecibles</li>
+        <li>Aprovechar defectos de autenticación: sesión nula, no hay autenticación <span class="cm">políticas de autenticación</span></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4>Modelado de amenazas: app de pago por Internet (B2C)</h4>
+  <p>Actores: usuario final y usuario malicioso. Casos de uso: login, actualización de cuenta, pago electrónico, logout.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Amenaza</th><th>Vulnerabilidad</th><th>Ataque</th></tr></thead>
+    <tbody>
+      <tr><td>Spoofing</td><td>Política de contraseñas débil</td><td>Fuerza bruta</td></tr>
+      <tr><td>Confidencialidad</td><td>Consultas no parametrizadas</td><td>Inyección SQL</td></tr>
+      <tr><td>DoS</td><td>Pobre validación de la entrada</td><td>Hijacking de sesión</td></tr>
+      <tr><td>Tampering de datos</td><td>La API permite actualizar objetos de la BD</td><td>Response splitting</td></tr>
+      <tr><td>Falta de integridad</td><td>No se usa autenticación de la transacción</td><td>Hombre en el medio</td></tr>
+      <tr><td>Escalamiento de privilegios</td><td>Cookies no protegidas</td><td>Hijacking de sesión</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Software de auditoría generalizado (GAS)</h3>
+  <div class="cards three">
+    <div class="card"><h5>IDEA</h5><p>Software de análisis de datos de CaseWare. Tiene versión de prueba.</p></div>
+    <div class="card"><h5>ACL</h5><p>Audit Command Language: el software de auditoría más usado del mundo. Se conecta a Oracle, SQL Server y otras fuentes; analiza datos; se integra con Power BI; automatiza tareas con su lenguaje de comandos.</p></div>
+    <div class="card"><h5>Excel</h5><p>El recurso más básico y accesible para análisis de datos.</p></div>
+  </div>
+
+  <h3>Herramientas técnicas</h3>
+  <h4>Testing de redes WiFi</h4>
+  <p>Aircrack-ng y complementarias, Besside-ng, Wireshark, Kismet Wireless, Fern WiFi Cracker, Wifite2, WiFi Honey, Wifiphisher.</p>
+  <h4>Diversos campos</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Herramienta</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>GFI LanGuard</td><td>Seguridad de red y gestión de parches</td></tr>
+      <tr><td>CAINE</td><td>Distribución Linux de informática forense</td></tr>
+      <tr><td>ADAudit (ManageEngine)</td><td>Auditoría de Active Directory</td></tr>
+      <tr><td>EventLog Analyzer</td><td>Análisis de logs de eventos</td></tr>
+      <tr><td>Lynis</td><td>Auditoría de seguridad de sistemas Unix/Linux</td></tr>
+      <tr><td>Nessus</td><td>Escáner de vulnerabilidades</td></tr>
+      <tr><td>UFED PRO (Cellebrite)</td><td>Forense de dispositivos móviles</td></tr>
+      <tr><td>MBSA</td><td>Microsoft Baseline Security Analyzer</td></tr>
+      <tr><td>Nikto</td><td>Escáner de servidores web</td></tr>
+      <tr><td>Nagios</td><td>Monitoreo de infraestructura</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Conclusiones</h3>
+  <ul>
+    <li>Los estándares y guías de ISACA sobre evidencia ayudan a no perder el valor de las pruebas (ver ITAF 4.ª edición).</li>
+    <li>El <strong>pensamiento opuesto</strong> ayuda a descubrir pruebas nuevas, de cumplimiento o sustantivas.</li>
+    <li>Las <strong>herramientas GAS</strong> son las más apropiadas para pruebas sustantivas, desde comerciales muy potentes hasta recursos básicos.</li>
+    <li>Las herramientas dependen del caso; siempre hay opciones libres y comerciales.</li>
+    <li>Nunca hay que menospreciar el contacto directo con los auditados mediante técnicas manuales.</li>
+    <li>Las técnicas automatizadas dependen de las habilidades del auditor; se puede acudir a expertos.</li>
+    <li>Las afirmaciones de los auditados o la gerencia siempre deben ser <strong>confirmadas</strong> por el auditor.</li>
+  </ul>
+
+  <div class="review">
+    <h3>Repaso del tema 6</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Qué exige el estándar 1205?</summary><div><p>Obtener evidencias suficientes y apropiadas para conclusiones razonables (1205.1) y evaluar su suficiencia (1205.2).</p></div></details>
+    <details><summary>¿Cuáles son los cuatro tipos de evidencia de la guía 2205?</summary><div><p>Procesos observados y elementos físicos; evidencia documental; afirmaciones escritas y orales; resultados de análisis (comparaciones, simulaciones, cálculos).</p></div></details>
+    <details><summary>¿Qué hacer si una evidencia oral es crítica?</summary><div><p>Obtener confirmación escrita o electrónica y buscar evidencia alternativa que la corrobore.</p></div></details>
+    <details><summary>¿Cuándo es más confiable una evidencia?</summary><div><p>Escrita, obtenida directamente por el auditor, de fuentes independientes, certificada o mantenida por un tercero independiente.</p></div></details>
+    <details><summary>¿Qué es un caso de abuso?</summary><div><p>La descripción de cómo un atacante usaría el sistema en contra de su propósito; es el opuesto de un caso de uso.</p></div></details>
+    <details><summary>¿Para qué tipo de pruebas son más apropiadas las herramientas GAS?</summary><div><p>Para las pruebas sustantivas. Ejemplos: IDEA, ACL, Excel.</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== 07 -->
+<section class="module" id="m7" data-short="Auditorías específicas">
+  <header class="mhead">
+    <div class="num">TEMA 07</div>
+    <h2>Auditorías específicas</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../Conf6_Auditor%C3%ADas%20Espec%C3%ADficas_SIS.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Conf6_Auditorías Específicas_SIS.pdf</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">Cinco auditorías concretas: prácticas operacionales, controles de aplicación, seguridad física y ambiental, continuidad del negocio (BCP/DRP) y seguridad de sistemas.</p>
+
+  <h4>Tres momentos en la vida de un sistema</h4>
+  <p>Lo que se evalúa cambia según el momento:</p>
+  <div class="flow">
+    <div class="f soft">Desarrollo<br><small>especificación y construcción</small></div><div class="ar">→</div>
+    <div class="f soft">Prueba<br><small>verificación y validación</small></div><div class="ar">→</div>
+    <div class="f hl">Operación<br><small>uso o producción</small></div>
+  </div>
+  <p>La auditoría de las prácticas operacionales se ubica en la fase de <strong>operación</strong>.</p>
+
+  <h3>Auditoría de las prácticas operacionales</h3>
+  <div class="def"><span class="lbl">Objetivo</span><p>Asegurar que las prácticas de la gerencia de sistemas <strong>entregan el nivel de servicio adecuado</strong> para soportar los objetivos de la organización.</p></div>
+  <p>Las operaciones de sistemas son las actividades diarias con el hardware y software instalado. Controlarlas implica asignar recursos, definir normas y procedimientos y monitorear los procesos. La <strong>administración de operaciones de SI</strong> controla: problemas e incidentes, operaciones sobre el HW, soporte técnico, cambios en programas, HW y SW, cronogramas de trabajos, controles de E/S de datos, uso eficiente de recursos y seguridad en las operaciones.</p>
+
+  <h4>Acuerdos de nivel de servicio (SLA)</h4>
+  <p>Contratos que acercan las <strong>expectativas de los usuarios</strong> al servicio informático brindado. Definen naturaleza, tipo, tiempo y calidad, se miden con métricas y buscan mejorar la calidad del servicio.</p>
+  <p><strong>Ejemplos:</strong> SLA para solicitudes de cambios a aplicaciones; para tiempos de respuesta del helpdesk; acuerdos de no divulgación; mantenimiento técnico de estaciones; políticas del servicio de Internet; contratos con terceros (p. ej. hosting y dominio).</p>
+  <div class="cards three">
+    <div class="card"><span class="tag">Disponibilidad · helpdesk</span><ul><li>% llamadas respondidas antes de 30 s</li><li>% llamadas no perdidas</li><li>% consultas ofimáticas resueltas el mismo día</li><li>% incidentes resueltos en 3 días</li><li>% consultas atendidas por correo o chat</li></ul></div>
+    <div class="card"><span class="tag">Disponibilidad · servicios</span><ul><li>% disponibilidad del servidor de aplicaciones y de archivos</li><li>% reconfiguraciones en 3 días</li><li>% disponibilidad de telefonía, servicios de Internet y acceso remoto</li></ul></div>
+    <div class="card"><span class="tag">Consumo</span><ul><li>N.º de horas de atención</li><li>N.º de consultas e incidentes resueltos</li><li>N.º de garantías gestionadas</li><li>N.º de usuarios de ofimática</li><li>GB usados en el servidor de archivos</li></ul></div>
+  </div>
+
+  <h4>Control del desempeño y la capacidad</h4>
+  <div class="def"><span class="lbl">Objetivo · COBIT</span><p>“Asegurar que la <strong>capacidad adecuada</strong> está disponible y que se está haciendo el mejor uso de ella para alcanzar el desempeño deseado.”</p></div>
+  <ol class="steps">
+    <li><strong>Requerimientos de disponibilidad y desempeño</strong><span>Identificar las necesidades del negocio.</span></li>
+    <li><strong>Planes de disponibilidad</strong><span>Tareas para monitorear y controlar la disponibilidad.</span></li>
+    <li><strong>Monitoreo y reporte</strong><span>Continuo, con reporte de excepciones.</span></li>
+    <li><strong>Manejo proactivo de incidentes</strong><span>Aprender de los problemas y anticiparse.</span></li>
+    <li><strong>Pronósticos de carga de trabajo</strong><span>Planear la capacidad según tendencias.</span></li>
+    <li><strong>Capacidad adecuada de los recursos</strong><span>Siempre la requerida, económicamente justificable.</span></li>
+    <li><strong>Programación de recursos</strong><span>Planes de adquisición oportunos.</span></li>
+  </ol>
+
+  <h4>Help desk, problemas e incidentes</h4>
+  <p>El help desk sirve al usuario en la resolución de problemas de operación; todos los problemas de HW o SW quedan documentados y clasificados por prioridad. <strong>Funciones:</strong> documentar problemas, iniciar su resolución, clasificarlos y enviarlos al técnico apropiado, dar seguimiento a los no resueltos y cerrar con autorización los resueltos.</p>
+  <div class="vs">
+    <div class="card"><h5>Manejo de incidentes · reactivo</h5><p>Busca la <strong>continuidad</strong> con una respuesta inmediata.</p></div>
+    <div class="card"><h5>Administración de problemas · proactivo</h5><p>Investiga los incidentes para <strong>evitar que se repitan</strong>; produce documentos de resolución de problemas.</p></div>
+  </div>
+
+  <h4>Capacitación usuaria</h4>
+  <div class="def"><span class="lbl">Objetivo · COBIT</span><p>“Asegurar que los usuarios estén haciendo un <strong>uso efectivo de la tecnología</strong> y sean conscientes de los riesgos y responsabilidades involucradas.”</p></div>
+  <p>Identificar y documentar necesidades (planes distintos por grupo), organizar el entrenamiento (grupos objetivo, capacitadores, alternativas) y formar en seguridad (concientización y manejo de incidentes). Resultado: más productividad y más madurez en el uso de TI.</p>
+
+  <h3>Auditoría a los controles de aplicación</h3>
+  <p>Objetivos: garantizar la <strong>completitud y exactitud</strong> de los registros, la <strong>validez de la entrada</strong>, un <strong>procesamiento correcto</strong> y <strong>salidas satisfactorias</strong>. Se aplican a la entrada, el procesamiento y la salida.</p>
+  <h4>Riesgos típicos</h4>
+  <p>Acceso no autorizado a funciones de procesamiento o de registro; documentos de captura mal diseñados; datos ingresados incorrectamente; datos rechazados y dejados en suspenso; diálogo ineficiente; pérdida de integridad, exactitud o completitud en la BD; formatos de informe inadecuados; entrega inconsistente e insegura de informes.</p>
+
+  <h4>Controles de entrada / origen</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Riesgo</th><th>Controles</th></tr></thead>
+    <tbody>
+      <tr><td>Acceso no autorizado al procesamiento y registro</td><td>Segregación de funciones (acceso solo a funciones compatibles), política de contraseñas, seguridad del sistema operativo de red, aprobación en línea por cargos superiores, identificación de terminal, seguridad física</td></tr>
+      <tr><td>Documentos fuente mal diseñados</td><td>Preimpresos, prenumerados, legibles, codificados, con espacio para firmas de autorización</td></tr>
+      <tr><td>Datos ingresados incorrectamente</td><td>Edición y validación: secuencia, formato, campos faltantes, límites, duplicados, relación lógica o dependencia, datos por defecto, doble digitación, dígitos verificadores, balanceo, correlación</td></tr>
+      <tr><td>Datos rechazados y en suspenso</td><td>Control de transacciones rechazadas: aceptadas con informe de excepción, impresas y no aceptadas, o completamente rechazadas</td></tr>
+      <tr><td>Diálogo ineficiente</td><td>Mensajes de información, error, advertencia y verificación; cada mensaje debe ser <strong>conciso, suficiente y autocontenido</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cards two">
+    <div class="card"><span class="tag">Controles de procesamiento</span><h5>Completitud, integridad y exactitud de lo procesado</h5><ul><li>Formularios prenumerados</li><li>Totales de control de campos críticos</li><li>Controles por lotes (totales antes y después)</li><li>Procedimientos almacenados que verifican datos</li><li>Verificaciones de razonabilidad y de límite sobre valores calculados</li><li>Controles sobre la transmisión</li><li>Recuperación ante fallos: reenganche, backup, impresiones, caché</li></ul></div>
+    <div class="card"><span class="tag">Controles de salida</span><h5>Entrega con formato adecuado, consistente y segura</h5><ul><li>Formularios sensibles guardados en lugar seguro</li><li>Distribución controlada de reportes: no repudio, control de destrucción, confidencialidad, impresión, registro antes de distribuir</li><li>Balance y reconciliación</li><li>Totales de control y pistas de auditoría</li><li>Procedimiento para reportar errores</li><li>Retención de reportes y verificación de entrega</li></ul></div>
+  </div>
+
+  <h3>Auditoría a la seguridad física y ambiental</h3>
+  <div class="cards three">
+    <div class="card"><span class="tag">Riesgo</span><h5>Áreas inseguras</h5><p>Acceso no autorizado; daños e interferencias a instalaciones e información.</p></div>
+    <div class="card"><span class="tag">Riesgo</span><h5>Equipamiento no protegido</h5><p>Pérdidas, daños, interrupción de actividades, acceso no autorizado a los datos.</p></div>
+    <div class="card"><span class="tag">Riesgo</span><h5>Peligros del entorno</h5><p>Robo, incendio, explosivos, humo, agua, polvo, vibraciones, químicos, fallas de energía, interferencia electromagnética (EMI).</p></div>
+  </div>
+  <h4>Controles para exposiciones ambientales</h4>
+  <p>Detectores de agua; pisos y techos falsos; extintores manuales; alarmas y detectores de humo; sistemas de supresión de incendios; ubicación estratégica de la sala de servidores; paredes a prueba de fuego; estabilizadores, UPS; orden en la sala de cómputo; instalación eléctrica dedicada; actividades no permitidas dentro.</p>
+  <h4>Quién podría aprovechar la falta de control físico</h4>
+  <div class="cards">
+    <div class="card"><h5>Empleados descontentos</h5><p>Con o sin acceso.</p></div>
+    <div class="card"><h5>Personas ajenas informadas</h5><p>Competencia, ladrones, crimen organizado, hackers.</p></div>
+    <div class="card"><h5>Ignorante accidental</h5><p>Empleado o persona ajena.</p></div>
+    <div class="card"><h5>Ex empleados</h5></div>
+  </div>
+  <h4>Controles de acceso físico</h4>
+  <p>Cerraduras electrónicas, típicas y biométricas; bitácoras manuales y electrónicas; identificación con foto; guardias; videovigilancia; terceros con fianza; puertas esclusa; acceso controlado de terceros; bloqueo de terminales; punto único de entrada controlado.</p>
+  <h4>Qué ambientes proteger</h4>
+  <p>Sala de servidores, área de desarrollo, terminales de administración, mediotecas, sitios de almacenamiento de archivos e insumos, armarios de conexiones, equipos de red intermedios, fuentes de energía, sitios de eliminación de basura, portátiles, impresoras y copiadoras corporativas.</p>
+
+  <h3>Auditoría de continuidad: BCP y DRP</h3>
+  <h4>Riesgos de no hacer BCP/DRP</h4>
+  <p>Incapacidad de competir, pérdidas financieras, sanciones monetarias, pérdida de oportunidades y de credibilidad, imposibilidad de dar servicio, procesos legales por incumplimiento de contratos y, al final, <strong>salida del negocio</strong>.</p>
+  <div class="def"><span class="lbl">Continuidad del negocio · ISACA</span><p>“La definición de los controles necesarios para <strong>prevenir, detectar, actuar y corregirse</strong> de un desastre o evento que podría interrumpir las operaciones críticas del negocio.”</p></div>
+  <div class="vs">
+    <div class="card"><h5>BCP · plan de continuidad</h5><p>Actividades <strong>preventivas</strong>, antes del desastre.</p></div>
+    <div class="card"><h5>DRP · plan de recuperación</h5><p>Actividades <strong>reactivas</strong>, una vez ocurrido el desastre.</p></div>
+  </div>
+  <p>Un BCP considera los procesos clave para la supervivencia, los recursos humanos y materiales que los soportan, las funciones y activos para seguir siendo viable, e instalaciones alternas equipadas (según costo-beneficio). Se apoya en un <strong>análisis de riesgos</strong>: amenazas, activos y su valor, impacto y posibilidad de ocurrencia.</p>
+  <p><strong>Taxonomía de un desastre:</strong> interrupciones de horas a días con impacto negativo, en las que los servicios ya no se proporcionan; pueden tener causas naturales o artificiales (incluidas las premeditadas) y se clasifican según su riesgo.</p>
+
+  <h4>Proceso de BCP</h4>
+  <ol class="steps">
+    <li><strong>Crear la política de BCP/DRP</strong></li>
+    <li><strong>Análisis de impacto sobre el negocio (BIA)</strong><span>Procesos críticos, recursos de TI asociados (recursos críticos), periodo crítico de recuperación, costo improductivo vs. costo de la estrategia.</span></li>
+    <li><strong>Clasificación de operaciones y nivel de criticidad</strong></li>
+    <li><strong>Estrategia de recuperación</strong></li>
+    <li><strong>Desarrollo del BCP/DRP</strong></li>
+    <li><strong>Entrenamiento y concientización</strong></li>
+    <li><strong>Prueba e implementación del plan</strong></li>
+    <li><strong>Mantenimiento</strong><span>Mejora continua y adecuación a los cambios.</span></li>
+  </ol>
+  <p><strong>Logros:</strong> un plan probado, documentado, bien diseñado, financiado y auditado; buena administración de incidentes y copias de respaldo; personal capacitado.</p>
+  <div class="warn"><span class="lbl">No todo incidente activa el BCP</span><p>Los incidentes se clasifican en: <strong>sin importancia, eventos menores, incidentes mayores y crisis</strong>. Los dos primeros no siempre lo ameritan. Todo incidente debe clasificarse, seguirse y documentarse.</p></div>
+
+  <h4>Clasificación de criticidad de las operaciones</h4>
+  <div class="cards">
+    <div class="card" style="border-top:3px solid var(--red)"><h5>Crítico</h5><p>No reemplazable por métodos manuales; costo de interrupción muy alto; requiere capacidades idénticas.</p></div>
+    <div class="card" style="border-top:3px solid var(--warn)"><h5>Vital</h5><p>Reemplazable manualmente por poco tiempo; costo algo más bajo; restaurable en 5 días o menos.</p></div>
+    <div class="card" style="border-top:3px solid var(--blue)"><h5>Sensitivo</h5><p>Reemplazable manualmente por periodos largos; costo tolerable; requiere más trabajo y personal.</p></div>
+    <div class="card" style="border-top:3px solid var(--accent)"><h5>No crítico</h5><p>Puede interrumpirse mucho tiempo; costo nulo o pequeño; poco esfuerzo para ponerse al día.</p></div>
+  </div>
+
+  <h4>Estrategias de recuperación: RPO y RTO</h4>
+  <div class="rpo" role="img" aria-label="Línea de tiempo: antes del desastre el RPO, después el RTO">
+    <div class="line"><span class="seg a">RPO · datos</span><span class="x">Desastre</span><span class="seg b">RTO · tiempo</span></div>
+    <div class="lg">
+      <div><b>Objetivo de punto de recuperación (RPO):</b> cuántos <strong>datos</strong> se pueden perder, medido hacia atrás desde el desastre.</div>
+      <div><b>Objetivo de tiempo de recuperación (RTO):</b> cuánto <strong>tiempo improductivo</strong> se tolera hasta volver a operar.</div>
+    </div>
+  </div>
+  <p><strong>Mejor estrategia</strong> = combinación de un tiempo de recuperación aceptable y el impacto posible.</p>
+  <p><strong>Soluciones:</strong> hot sites, warm sites, cold sites, instalaciones duplicadas, sitios móviles, acuerdos recíprocos, backups, mirroring, clustering, redundancia de canales, RAID y seguros.</p>
+
+  <h4>Pruebas y mantenimiento</h4>
+  <p>Definir qué se probará, ejecutar la prueba, documentar resultados y tomar métricas. Tipos de prueba:</p>
+  <div class="cards three">
+    <div class="card"><h5>De papel</h5><p>Revisión del plan sobre el escritorio.</p></div>
+    <div class="card"><h5>Piloto</h5><p>Simulacro parcial.</p></div>
+    <div class="card"><h5>A gran escala</h5><p>Simulacro del desastre.</p></div>
+  </div>
+
+  <h3>Auditorías de seguridad</h3>
+  <p>La referencia es la metodología <strong>OSSTMM</strong> de ISECOM (<a href="https://www.isecom.org/OSSTMM.3.pdf" target="_blank" rel="noopener">OSSTMM 3</a>).</p>
+  <div class="quote"><p>“Crimen. Crimen es lo antiguo y crimen es lo nuevo. Sólo cambian las tácticas, pero la motivación es atemporal.”</p><cite>Bruce Schneier</cite></div>
+
+  <div class="review">
+    <h3>Repaso del tema 7</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Cuál es el objetivo de la auditoría de prácticas operacionales?</summary><div><p>Asegurar que las prácticas de la gerencia de sistemas entreguen el nivel de servicio adecuado para los objetivos de la organización.</p></div></details>
+    <details><summary>Diferencia entre manejo de incidentes y administración de problemas.</summary><div><p>Incidentes: reactivo, respuesta inmediata para la continuidad. Problemas: proactivo, investiga para evitar que el incidente se repita.</p></div></details>
+    <details><summary>Nombra cinco controles para datos ingresados incorrectamente.</summary><div><p>Por ejemplo: validación de formato, campos faltantes, límites, duplicados, doble digitación, dígitos verificadores, secuencia, relación lógica.</p></div></details>
+    <details><summary>Diferencia entre BCP y DRP.</summary><div><p>BCP: actividades preventivas antes del desastre. DRP: actividades reactivas después del desastre.</p></div></details>
+    <details><summary>¿Qué es el RPO y qué es el RTO?</summary><div><p>RPO: cuántos datos se pueden perder (punto de recuperación). RTO: cuánto tiempo improductivo se tolera (tiempo de recuperación).</p></div></details>
+    <details><summary>¿Cuáles son los cuatro niveles de criticidad?</summary><div><p>Crítico, vital (restaurable en 5 días o menos), sensitivo y no crítico.</p></div></details>
+    <details><summary>¿Qué tres tipos de prueba de BCP existen?</summary><div><p>Prueba de papel, prueba piloto (simulacro parcial) y prueba a gran escala (simulacro del desastre).</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== 08 -->
+<section class="module" id="m8" data-short="COBIT y controles de aplicación">
+  <header class="mhead">
+    <div class="num">TEMA 08</div>
+    <h2>COBIT y los controles de aplicación</h2>
+    <div class="meta">
+      <span class="chip rt">— min</span>
+      <a class="chip" href="../20091206%20CobiT%20y%20los%20Controles%20de%20Aplicaci%C3%B3n.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>CobiT y los Controles de Aplicación.pdf</a>
+      <button class="icon-btn mark-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Marcar como estudiado</span></button>
+    </div>
+  </header>
+
+  <p class="lede">Una charla de Edmundo Treviño (CGEIT, CISM, CISA) que profundiza en los controles de aplicación según COBIT: los seis objetivos AC, los tipos y atributos de control, quién los monitorea y cómo se asegura que funcionan.</p>
+
+  <h3>Antecedentes</h3>
+  <ul>
+    <li>Dirigida a auditores internos y externos, operacionales y de TI.</li>
+    <li>Los controles de aplicación muchas veces se <strong>subestiman</strong> o quedan en “zonas grises” que nadie atiende.</li>
+    <li>Hay que conocer sus atributos y los roles y responsabilidades de cada parte.</li>
+  </ul>
+
+  <h3>Qué son los controles de aplicación</h3>
+  <p>Actividades <strong>manuales y/o automatizadas</strong> que aseguran que la información cumple ciertos criterios, que COBIT llama <strong>requerimientos de negocio para la información</strong>:</p>
+  <div class="cards">
+    <div class="card"><h5>Efectividad</h5></div>
+    <div class="card"><h5>Eficiencia</h5></div>
+    <div class="card"><h5>Confidencialidad</h5></div>
+    <div class="card"><h5>Integridad</h5></div>
+    <div class="card"><h5>Disponibilidad</h5></div>
+    <div class="card"><h5>Cumplimiento</h5></div>
+    <div class="card"><h5>Confiabilidad</h5></div>
+  </div>
+  <p>Dan una <strong>seguridad razonable</strong> de que se alcanzan los objetivos de la gerencia sobre las aplicaciones, articulados mediante funciones de la solución, reglas de negocio y procedimientos manuales de soporte. Ejemplos de esos objetivos: <strong>totalidad (integridad), exactitud, validez, autorización y segregación de funciones</strong>.</p>
+
+  <h4>Responsabilidades en el ciclo de vida</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fase</th><th>Gerencia del negocio</th><th>Gerencia de TI</th></tr></thead>
+    <tbody>
+      <tr><td>Diseño e implantación</td><td>Que los requerimientos de control se establezcan para cumplir los objetivos de control del negocio.</td><td>Que el desarrollo e implantación de los controles concuerden con los requerimientos definidos.</td></tr>
+      <tr><td>Operación y mantenimiento</td><td>Monitorear la efectividad operativa de los controles e identificar cambios en los requerimientos.</td><td>Proveer un ambiente de procesamiento confiable y entregar los cambios.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Dependencia de los controles generales de TI</h4>
+  <p>Los controles generales tienen que ver con el ambiente en que operan los controles de aplicación: control de cambios a programas, acceso físico, acceso lógico y continuidad operativa.</p>
+  <div class="key"><span class="lbl">Idea clave</span><p>Que los controles generales sean adecuados <strong>no garantiza</strong> que los de aplicación lo sean. Pero si los generales son <strong>deficientes</strong>, los de aplicación muy probablemente también lo serán.</p></div>
+
+  <h3>Objetivos de control de aplicación en COBIT</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Código</th><th>Objetivo</th><th>Qué asegura</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge">AC1</span></td><td>Preparación y autorización de información fuente</td><td>Documentos fuente preparados por personal autorizado y calificado, con segregación de funciones entre origen y aprobación. Detectar y corregir errores e irregularidades.</td></tr>
+      <tr><td><span class="badge">AC2</span></td><td>Recolección y entrada de información fuente</td><td>Entrada oportuna por personal autorizado; correcciones sin comprometer la autorización original; retener documentos fuente para reconstrucción.</td></tr>
+      <tr><td><span class="badge">AC3</span></td><td>Chequeos de exactitud, integridad y autenticidad</td><td>Transacciones exactas, completas y válidas; validar y corregir <strong>lo más cerca posible del punto de origen</strong>.</td></tr>
+      <tr><td><span class="badge">AC4</span></td><td>Integridad y validez del procesamiento</td><td>Mantener la integridad en todo el ciclo; detectar transacciones erróneas sin interrumpir las válidas.</td></tr>
+      <tr><td><span class="badge">AC5</span></td><td>Revisión de salidas, reconciliación y manejo de errores</td><td>Salida autorizada, entregada al destinatario correcto, protegida en tránsito, verificada y usada.</td></tr>
+      <tr><td><span class="badge">AC6</span></td><td>Autenticación e integridad de transacciones</td><td>Antes de pasar datos entre aplicaciones o funciones, verificar direccionamiento, autenticidad del origen e integridad del contenido.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="lbl">Para memorizar</span><p>AC1–AC2 son la <strong>entrada</strong> (preparar, capturar), AC3–AC4 el <strong>procesamiento</strong> (validar, procesar), AC5 la <strong>salida</strong> y AC6 el <strong>intercambio</strong> entre sistemas.</p></div>
+
+  <h3>Tipos de controles de aplicación</h3>
+  <div class="cards two">
+    <div class="card"><h5>Manuales</h5><p>Ejecutados sin asistencia de sistemas. <em>Ej.: firmas en cheques; reconciliar órdenes de compra con recepciones de mercancía.</em></p></div>
+    <div class="card"><h5>Automatizados</h5><p>Programados en la aplicación. <em>Ej.: validaciones de datos de entrada; dígitos verificadores en números de cuenta.</em></p></div>
+    <div class="card"><h5>Híbridos</h5><p>Combinan actividad manual y automatizada. <em>Ej.: el gerente de embarques revisa un reporte, generado por el sistema, de órdenes no embarcadas.</em></p></div>
+    <div class="card"><h5>Configurables</h5><p>Automatizados pero dependientes de parámetros. <em>Ej.: un límite de autorización de compras; depende de controlar los cambios a ese límite.</em></p></div>
+  </div>
+  <div class="warn"><span class="lbl">Cuidado</span><p>No tratar los controles híbridos como manuales: se dejaría sin asegurar la parte automatizada (p. ej. que el reporte sea completo y seguro). Y en los configurables, el control sobre las <strong>tablas de parámetros</strong> se evalúa como un elemento aparte.</p></div>
+
+  <h3>Atributos de los controles</h3>
+  <div class="cards three">
+    <div class="card"><h5>Frecuencia</h5><p>Diaria, semanal, mensual… según el riesgo. Una revisión anual de nómina puede ser insuficiente; una diaria de balance puede inducir errores.</p></div>
+    <div class="card"><h5>Proximidad al evento de riesgo</h5><p>Dónde se aplica el control en el proceso. Cuanto más cerca del evento (p. ej. la entrada de datos), más efectivo.</p></div>
+    <div class="card"><h5>Quién lo ejecuta</h5><p>Clave en los controles manuales: roles, responsabilidades y segregación respecto de funciones incompatibles.</p></div>
+  </div>
+
+  <h3>Monitoreo de la efectividad</h3>
+  <ul>
+    <li>Las actividades de control son un <strong>subconjunto</strong> de las actividades del proceso de negocio y se incluyen en su monitoreo.</li>
+    <li>Los controles de aplicación <strong>requieren monitoreo</strong> para asegurar su efectividad.</li>
+    <li>Los <strong>responsables del proceso de negocio</strong> son también responsables de monitorear la efectividad de sus controles.</li>
+    <li>La ejecución puede <strong>delegarse a terceros</strong>, pero la gerencia sigue siendo responsable: debe evaluar periódicamente (autoevaluaciones, auditoría interna, revisiones de terceros), revisar informes de incidentes y dar seguimiento a las acciones correctivas.</li>
+  </ul>
+
+  <h3>Proceso de aseguramiento en 6 etapas</h3>
+  <ol class="steps">
+    <li><strong>Entendimiento</strong><span>Identificar aplicaciones en alcance (y sus dependencias e interfaces), entradas, salidas, almacenamiento y fuentes de datos, la naturaleza del procesamiento (cálculos, sumarizaciones, transformaciones), tipos y destinos de las salidas, e importancia de la información para el negocio.</span></li>
+    <li><strong>Alcance</strong><span>Evaluar amenazas que afecten a los criterios de información y los riesgos asociados; identificar los objetivos de control relevantes.</span></li>
+    <li><strong>Evaluación del diseño</strong><span>Identificar las actividades de control implementadas, considerando tipo (automatizado, manual, híbrido, configurable), naturaleza (preventivo o detectivo), frecuencia, proximidad y quién lo ejecuta.</span></li>
+    <li><strong>Evaluación de la efectividad operativa</strong><span>Obtener evidencia de que los controles operan como se espera. Cuatro técnicas: <strong>cuestionar y confirmar, inspeccionar, observar, re-ejecutar</strong>. Es común usar CAATs.</span></li>
+    <li><strong>Documentación de debilidades</strong><span>Entender las debilidades y sus amenazas, vulnerabilidades e impactos; documentar costos, consecuencias regulatorias o contractuales y costo de re-procesos; comunicarlas.</span></li>
+    <li><strong>Conclusiones y recomendaciones</strong><span>Concluir si hay evidencia suficiente de que los controles satisfacen los requerimientos del negocio y están bien diseñados y operando. Recomendaciones de carácter general.</span></li>
+  </ol>
+
+  <h3>Tamaño de muestra para probar controles</h3>
+  <p>Para determinarlo, el auditor considera:</p>
+  <ul>
+    <li>El nivel de confianza deseado.</li>
+    <li>El rango tolerable de desviación de los controles.</li>
+    <li>La probabilidad de desviaciones.</li>
+    <li>El riesgo aceptable de evaluación de control.</li>
+  </ul>
+  <div class="note"><span class="lbl">En el PDF</span><p>La tabla de tamaños mínimos de muestra que suelen usarse está como imagen en la diapositiva 31 del PDF original.</p></div>
+
+  <h3>Conclusiones</h3>
+  <ul>
+    <li>Los controles de aplicación son muy importantes para lograr los objetivos de control del negocio.</li>
+    <li>Los controles generales de TI impactan directamente a los de aplicación.</li>
+    <li>Monitorear su efectividad es responsabilidad de la <strong>gerencia del negocio</strong>.</li>
+    <li>Control de aplicación <strong>no es sinónimo de control automatizado</strong>: también hay manuales e híbridos.</li>
+    <li>Su auditoría involucra a auditores operacionales y de TI, con fronteras de responsabilidad definidas.</li>
+  </ul>
+
+  <div class="review">
+    <h3>Repaso del tema 8</h3>
+    <p>Intenta responder antes de abrir cada pregunta.</p>
+    <details><summary>¿Cuáles son los siete criterios de información de COBIT?</summary><div><p>Efectividad, eficiencia, confidencialidad, integridad, disponibilidad, cumplimiento y confiabilidad.</p></div></details>
+    <details><summary>¿Qué relación hay entre controles generales y de aplicación?</summary><div><p>Controles generales adecuados no garantizan controles de aplicación adecuados; pero si los generales son deficientes, los de aplicación probablemente también.</p></div></details>
+    <details><summary>¿Qué cubre AC3? ¿Y AC6?</summary><div><p>AC3: chequeos de exactitud, integridad y autenticidad, validando cerca del punto de origen. AC6: autenticación e integridad de transacciones entre aplicaciones.</p></div></details>
+    <details><summary>¿Cuáles son los cuatro tipos de controles de aplicación?</summary><div><p>Manuales, automatizados, híbridos y configurables.</p></div></details>
+    <details><summary>¿Cuáles son los tres atributos de un control?</summary><div><p>Frecuencia, proximidad al evento de riesgo y quién ejecuta el control.</p></div></details>
+    <details><summary>¿Cuáles son las seis etapas del aseguramiento?</summary><div><p>Entendimiento, alcance, evaluación del diseño, evaluación de la efectividad operativa, documentación de debilidades, conclusiones y recomendaciones.</p></div></details>
+    <details><summary>¿Cuáles son las cuatro técnicas para probar la efectividad operativa?</summary><div><p>Cuestionar y confirmar, inspeccionar, observar y re-ejecutar.</p></div></details>
+  </div>
+</section>
+
+<!-- ===================================================== Glosario -->
+<section class="module" id="glosario" data-short="Glosario">
+  <header class="mhead">
+    <div class="num">ANEXO</div>
+    <h2>Glosario rápido</h2>
+    <div class="meta"><span class="chip rt">— min</span><span class="chip">Términos que se repiten en todo el curso</span></div>
+  </header>
+  <dl class="gloss">
+    <dt>BCP / DRP</dt><dd>Plan de continuidad del negocio (preventivo) / plan de recuperación de desastres (reactivo).</dd>
+    <dt>BIA</dt><dd>Análisis de impacto sobre el negocio: procesos críticos, recursos críticos y periodo crítico de recuperación.</dd>
+    <dt>CAATs</dt><dd>Técnicas de auditoría asistidas por computador: vaciado de archivos, simulación en paralelo, datos de prueba, prueba integrada, operación paralela, log de auditoría.</dd>
+    <dt>COBIT</dt><dd>Marco de gobierno y control de TI de ISACA. En la versión 4.1: dominios PO, AI, DS, ME.</dd>
+    <dt>COSO</dt><dd>Marco de control interno con cinco componentes: ambiente de control, evaluación del riesgo, actividades de control, información y comunicación, supervisión.</dd>
+    <dt>GAS</dt><dd>Software de auditoría generalizado (IDEA, ACL, Excel). Ideal para pruebas sustantivas.</dd>
+    <dt>ITAF</dt><dd>Marco de estándares, guías y procedimientos de auditoría y aseguramiento de ISACA.</dd>
+    <dt>Materialidad</dt><dd>Que un error no controlado sea significativo para la gerencia, solo o combinado con otros.</dd>
+    <dt>Objetivo de control</dt><dd>Declaración del resultado deseado que se alcanza con un control.</dd>
+    <dt>Pistas de auditoría</dt><dd>Registros que permiten reconstruir y seguir las transacciones.</dd>
+    <dt>Pruebas de cumplimiento</dt><dd>Verifican que los controles se apliquen según las políticas.</dd>
+    <dt>Pruebas sustantivas</dt><dd>Verifican la integridad, exactitud y validez de los datos y transacciones.</dd>
+    <dt>RPO / RTO</dt><dd>Objetivo de punto de recuperación (datos que se pueden perder) / objetivo de tiempo de recuperación (tiempo improductivo tolerable).</dd>
+    <dt>Segregación de funciones</dt><dd>Separar funciones incompatibles (p. ej. originar y aprobar) entre personas distintas.</dd>
+    <dt>SLA</dt><dd>Acuerdo de nivel de servicio entre TI (o un proveedor) y los usuarios.</dd>
+    <dt>Val IT</dt><dd>Marco del ITGI para obtener valor de las inversiones en TI; dominios VG, PM, IM.</dd>
+  </dl>
+</section>
+
+<p class="endnote">Contenido resumido y reorganizado a partir de las presentaciones del curso (MSc. Ing. Ángel Baspineiro V., CISA; y Edmundo Treviño G., CGEIT, CISM, CISA). Algunas diapositivas eran solo imágenes (la Norma General de ISACA, el esquema ITAF, Risk IT y la tabla de tamaños de muestra): para esas, abre el PDF original desde el enlace de cada tema.</p>
+
+  </main>
+</div>
+
+<button class="icon-btn to-top" id="toTop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script src="app.js"></script>
+</body>
+</html>
